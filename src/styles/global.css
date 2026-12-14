@@ -404,3 +404,9 @@ button { font-family: inherit; cursor: pointer; }
 .table-scroll th { background: var(--peach); color: var(--brown); font-weight: 900; }
 .table-scroll tr:last-child td { border-bottom: 0; }
 .table-scroll tbody tr:nth-child(even) td { background: #fffaf6; }
+
+/* Header on small screens: logo and "Get the app" on the first row, the menu below */
+@media (max-width: 700px) {
+  .site-header .site-cta { order: 1; }
+  .site-header .site-nav { order: 2; flex-basis: 100%; column-gap: 22px !important; row-gap: 24px !important; } /* rows 44px apart, so tap areas never overlap */
+}
