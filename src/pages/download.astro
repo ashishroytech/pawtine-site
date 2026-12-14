@@ -1,0 +1,31 @@
+---
+import QRCode from 'qrcode';
+import Base from '../layouts/Base.astro';
+import AppStoreButton from '../components/AppStoreButton.astro';
+import { APP_STORE_URL } from '../consts';
+
+// Built once at build time: no QR library is shipped to the browser.
+const qrSvg = await QRCode.toString(APP_STORE_URL, {
+  type: 'svg',
+  margin: 0,
+  errorCorrectionLevel: 'M',
+  color: { dark: '#3B2A26', light: '#FFFFFF' },
+});
+---
+<Base title="Download Pawtine for iPhone and iPad" description="Get Pawtine on the App Store. Scan the QR code with your iPhone, or tap the button to download." breadcrumb={[{ name: 'Download', path: '/download/' }]}>
+  <script slot="head" is:inline define:vars={{ url: APP_STORE_URL }}>
+    // iPhone/iPod/iPad, plus iPadOS which reports itself as a Mac with touch.
+    const ua = navigator.userAgent;
+    const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (isIOS) location.replace(url);
+  </script>
+  <section class="page narrow center">
+    <h1>Get <em>Pawtine</em></h1>
+    <p class="muted">On your iPhone or iPad? You’ll be taken to the App Store automatically. If not, tap the button.</p>
+    <p><AppStoreButton campaign="download" /></p>
+    <h2>On a computer?</h2>
+    <p class="muted">Scan this code with your iPhone camera.</p>
+    <div class="qr" role="img" aria-label="QR code linking to Pawtine on the App Store" set:html={qrSvg} />
+    <p style="margin-top: 24px; word-break: break-all;"><a href={APP_STORE_URL}>{APP_STORE_URL}</a></p>
+  </section>
+</Base>

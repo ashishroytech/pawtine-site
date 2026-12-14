@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import ScannerCta from '../../components/ScannerCta.astro';
+import { allFoods, foodUrl } from '../../lib/foods';
+import { SITE_URL } from '../../consts';
+
+const jsonLd = allFoods.length
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Can my pet eat it? Food safety for dogs and cats',
+        itemListElement: allFoods.map((f, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: f.name,
+          url: new URL(foodUrl(f, 'dog'), SITE_URL).href,
+        })),
+      },
+    ]
+  : [];
+---
+<Base
+  title="Can My Pet Eat It? Dog and Cat Food Safety A–Z | Pawtine"
+  description="Which human foods are safe, need care, or are dangerous for dogs and cats. Quick verdicts with reasons and sources."
+  jsonLd={jsonLd}
+  breadcrumb={[{ name: 'Can my pet eat…?', path: '/can-my-pet-eat/' }]}
+>
+  <section class="page narrow">
+    <span class="eyebrow">Food guides</span>
+    <h1>Can my pet <em>eat this?</em></h1>
+    <p class="muted" style="font-size: 18px;">Quick answers for dogs and cats: <span class="verdict verdict-SAFE">SAFE</span> <span class="verdict verdict-CAREFUL">CAREFUL</span> <span class="verdict verdict-DANGEROUS">DANGEROUS</span>, with the reason and sources for each.</p>
+
+    {allFoods.length === 0 ? (
+      <div class="card"><p style="margin:0">Our reviewed food list is coming soon. In the meantime, the Pawtine app can check foods for you.</p></div>
+    ) : (
+      <>
+        <label for="food-search" class="sr-only">Search foods</label>
+        <input id="food-search" class="food-search" type="search" placeholder="Search a food, e.g. apple" autocomplete="off" />
+        <ul class="food-list" id="food-list">
+          {allFoods.map((f) => (
+            <li class="food-item" data-search={[f.name, ...f.aliases].join(' ').toLowerCase()}>
+              <h3>{f.name}</h3>
+              <div class="links">
+                <a href={foodUrl(f, 'dog')}>Dogs</a> <span class={`verdict verdict-${f.verdict.dog}`}>{f.verdict.dog}</span>
+                <a href={foodUrl(f, 'cat')}>Cats</a> <span class={`verdict verdict-${f.verdict.cat}`}>{f.verdict.cat}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p id="food-empty" class="muted" hidden>No match yet. We add foods as they’re reviewed.</p>
+      </>
+    )}
+
+    <ScannerCta campaign="food-index" />
+    <p class="disclaimer" style="margin-top: 24px;">General guidance, not veterinary advice.</p>
+  </section>
+</Base>
+
+<script>
+  // Tiny progressive enhancement: filter the list as you type. The full list works without JS.
+  const input = document.getElementById('food-search') as HTMLInputElement | null;
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#food-list > li'));
+  const empty = document.getElementById('food-empty');
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const li of items) {
+      const match = !q || (li.dataset.search ?? '').includes(q);
+      li.hidden = !match;
+      if (match) shown++;
+    }
+    if (empty) empty.hidden = shown > 0;
+  });
+</script>

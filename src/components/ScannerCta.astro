@@ -1,0 +1,32 @@
+---
+// Coral App Store band used on inner pages. Its wording follows aiScannerLive (src/consts.ts).
+import AppStoreButton from './AppStoreButton.astro';
+import ComingSoon from './ComingSoon.astro';
+import { aiScannerLive } from '../consts';
+interface Props {
+  campaign: string;
+  /** Live wording (used when aiScannerLive is true). */
+  title?: string;
+  text?: string;
+}
+const {
+  campaign,
+  title = 'Check any food in seconds with Pawtine',
+  text = 'Point your camera at it and get the answer for your dog or cat.',
+} = Astro.props;
+---
+<div class="cta-band">
+  {aiScannerLive ? (
+    <>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </>
+  ) : (
+    <>
+      <ComingSoon class="soon-on-coral" />
+      <h2>Coming soon to Pawtine: the AI food scanner</h2>
+      <p>Until then, scan packaged treats with the barcode scanner and keep walks, meds and vet bills in one place.</p>
+    </>
+  )}
+  <AppStoreButton variant="light" campaign={campaign} />
+</div>

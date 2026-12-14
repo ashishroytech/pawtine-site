@@ -1,0 +1,99 @@
+---
+import { existsSync } from 'node:fs';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AppStoreButton from '../../components/AppStoreButton.astro';
+import { HOLIDAY_SERIES, formatDate, getPosts, isoDate, postOgImage, postSeoTitle, postUrl, relatedPosts, tagLabel } from '../../lib/blog';
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '../../consts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+
+const { post, posts } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date, updated, draft, tags } = post.data;
+const abs = (p: string) => new URL(p, SITE_URL).href;
+
+// Share image from scripts/og-blog.mjs; fall back to the site image (with a warning) until it's made.
+let ogImage = postOgImage(post);
+if (!existsSync(`public${ogImage}`)) {
+  console.warn(`[blog] ${post.id}: no share image yet. Run: npm run og:blog`);
+  ogImage = DEFAULT_OG_IMAGE ?? '';
+}
+
+const related = relatedPosts(post, posts);
+const inSeries = HOLIDAY_SERIES.some((s) => s.id === post.id);
+const seriesPosts = HOLIDAY_SERIES.filter((s) => posts.some((p) => p.id === s.id));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title.length > 110 ? postSeoTitle(title, 110) : title,
+    description,
+    datePublished: isoDate(date),
+    dateModified: isoDate(updated ?? date),
+    url: abs(postUrl(post)),
+    mainEntityOfPage: abs(postUrl(post)),
+    image: abs(ogImage),
+    inLanguage: 'en-AU',
+    ...(tags.length ? { keywords: tags.map(tagLabel).join(', ') } : {}),
+    author: { '@type': 'Organization', '@id': abs('/#org'), name: SITE_NAME, url: abs('/') },
+    publisher: { '@type': 'Organization', '@id': abs('/#org'), name: SITE_NAME, logo: { '@type': 'ImageObject', url: abs('/images/logo.png') } },
+  },
+];
+---
+<Base
+  title={postSeoTitle(title)}
+  description={description}
+  ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={`${title}: an article on the Pawtine blog`}
+  jsonLd={jsonLd}
+  noindex={draft}
+  breadcrumb={[{ name: 'Blog', path: '/blog/' }, { name: title, path: postUrl(post) }]}
+>
+  <article class="page prose post">
+    <p class="crumbs"><a href="/blog/">Blog</a></p>
+    {inSeries && seriesPosts.length > 1 && (
+      <nav class="series" aria-label="Christmas and New Year pet safety">
+        <p class="series-title">✦ Christmas and New Year pet safety</p>
+        <ol>
+          {seriesPosts.map((s) =>
+            s.id === post.id
+              ? <li><span aria-current="page">{s.label}</span></li>
+              : <li><a href={`/blog/${s.id}/`}>{s.label}</a></li>,
+          )}
+        </ol>
+      </nav>
+    )}
+    {draft && <p class="notice">Draft: only visible in development.</p>}
+    <h1>{title}</h1>
+    <p class="muted post-meta">
+      <time datetime={isoDate(date)}>{formatDate(date)}</time>
+      {updated && isoDate(updated) !== isoDate(date) && <> · Updated <time datetime={isoDate(updated)}>{formatDate(updated)}</time></>}
+    </p>
+    {tags.length > 0 && <ul class="tags" aria-label="Tags">{tags.map((t) => <li>{tagLabel(t)}</li>)}</ul>}
+    <Content />
+    {related.length > 0 && (
+      <aside class="related-posts" aria-labelledby="related-title">
+        <h2 id="related-title">Related posts</h2>
+        <ul>
+          {related.map((r) => (
+            <li class="card">
+              <a href={postUrl(r)}>{r.data.title}</a>
+              <p>{r.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+    <div class="cta-band">
+      <h2>Keep your pet’s routine <em style="color: #fff;">on track.</em></h2>
+      <p>Free on the App Store.</p>
+      <AppStoreButton variant="light" campaign={`blog-${post.id}`.slice(0, 40)} />
+    </div>
+  </article>
+</Base>

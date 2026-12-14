@@ -1,0 +1,401 @@
+---
+/*
+ * Homepage, ported from design-reference/home.dc.html.
+ * Markup, copy and inline styles follow the design; changes are only for accessibility
+ * (contrast, aria, 44px targets) and are noted in src/styles/global.css.
+ * Interactivity lives in src/scripts/home.ts.
+ */
+import Base from '../layouts/Base.astro';
+import AppStoreButton from '../components/AppStoreButton.astro';
+import Arrow from '../components/Arrow.astro';
+import miloStory from '../../assets/milo-story.webp';
+import ComingSoon from '../components/ComingSoon.astro';
+import { APP_STORE_URL, LEGAL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, aiScannerLive } from '../consts';
+import { allFoods, foodUrl, type Species } from '../lib/foods';
+import { CHECKER, HERO_FOODS, LEVEL, METER_OFF, STEPS, TABS, TASKS, STEP3_FOOD, TOUR, TOUR_INTERVAL_MS, FAQ, V, WORDS, WORD_INTERVAL_MS } from '../lib/home-data';
+
+// Initial state (same as the design's constructor).
+const step0: number = 0;
+const tab0 = 'care';
+const species0 = 'dog' as Species;
+const food0 = CHECKER[0];
+const sel = food0[species0];
+const selV = V[sel[0]];
+const selLvl = LEVEL[sel[0]];
+const hero0 = HERO_FOODS[0];
+const heroV = V[hero0.verdict];
+const heroLvl = LEVEL[hero0.verdict];
+
+const stepStyle = (on: boolean) =>
+  `display: flex; gap: 18px; align-items: flex-start; width: 100%; padding: 22px; border-radius: 26px; text-align: left; border: 1.5px solid ${on ? '#FFFFFF' : '#F0D9CD'}; background: ${on ? '#FFFFFF' : 'transparent'}; color: #3B2A26; box-shadow: ${on ? '0 16px 34px rgba(120,60,40,.12)' : 'none'};`;
+const chipStyle = (on: boolean) =>
+  `height: 44px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 800; border: 1.5px solid ${on ? '#F2805F' : 'rgba(255,241,232,.3)'}; background: ${on ? '#F2805F' : 'transparent'}; color: ${on ? '#2A1E1B' : '#FFF1E8'};`;
+const speciesStyle = (on: boolean) =>
+  `height: 44px; padding: 0 22px; border-radius: 999px; border: none; font-size: 15px; font-weight: 900; background: ${on ? '#F2805F' : 'transparent'}; color: ${on ? '#2A1E1B' : '#FFF1E8'};`;
+const tabStyle = (on: boolean) =>
+  `height: 48px; padding: 0 22px; border-radius: 999px; font-size: 15px; font-weight: 900; border: 1.5px solid ${on ? '#3B2A26' : '#F0D9CD'}; background: ${on ? '#3B2A26' : '#FFFFFF'}; color: ${on ? '#FFF6EF' : '#3B2A26'};`;
+
+// "Owners are asking": link to the food page once a reviewed entry exists, otherwise the index.
+const asking: [label: string, species: Species, names: string[]][] = [
+  ['Can dogs eat grapes?', 'dog', ['grapes', 'grape']],
+  ['Can cats eat tuna?', 'cat', ['tuna']],
+  ['Can dogs eat bananas?', 'dog', ['banana', 'bananas']],
+  ['Can cats drink milk?', 'cat', ['milk', 'cow’s milk', "cow's milk"]],
+  ['Can dogs eat cheese?', 'dog', ['cheese']],
+  ['Can dogs eat peanut butter?', 'dog', ['peanut butter']],
+];
+const askingLinks = asking.map(([label, sp, names]) => {
+  const f = allFoods.find((x) => !x.sample && [x.name, ...x.aliases].some((n) => names.includes(n.toLowerCase())));
+  return { label, href: f ? foodUrl(f, sp) : '/can-my-pet-eat/' };
+});
+
+const clientData = {
+  words: WORDS,
+  interval: WORD_INTERVAL_MS,
+  hero: HERO_FOODS,
+  checker: CHECKER.map(({ key, name, dog, cat }) => ({ key, name, dog, cat })),
+  v: V,
+  level: LEVEL,
+  off: METER_OFF,
+  tourInterval: TOUR_INTERVAL_MS,
+};
+
+const abs = (p: string) => new URL(p, SITE_URL).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': abs('/#website'),
+    name: SITE_NAME,
+    url: SITE_URL,
+    description: SITE_DESCRIPTION,
+    publisher: { '@id': abs('/#org') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    '@id': abs('/#app'),
+    name: SITE_NAME,
+    alternateName: 'Pawtine: pet care and AI food scanner',
+    operatingSystem: 'iOS',
+    applicationCategory: 'LifestyleApplication',
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    downloadUrl: APP_STORE_URL,
+    installUrl: APP_STORE_URL,
+    image: abs('/images/og-image.jpg'),
+    screenshot: TOUR.map((t) => abs(`/images/app/${t.key}-800.webp`)),
+    featureList: TOUR.map((t) => `${t.label}: ${t.text}`),
+    publisher: { '@id': abs('/#org') },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+
+const sparkle = 'M12 2l1.8 5.6L19.5 9l-5.7 1.6L12 16l-1.8-5.4L4.5 9l5.7-1.4z';
+const ribbonWords = ['AI food scans', 'Barcode scans', 'Walks', 'Meals', 'Meds', 'Vaccinations', 'Vet bills', 'Documents', 'Food checks', 'Sitter notes'];
+---
+<Base title="Pawtine, calm daily care for dogs and cats" description={aiScannerLive ? 'Snap any food and know if your dog or cat can eat it. Pawtine’s AI food scanner, plus walks, meds, vaccinations, vet bills and records in one calm iPhone app.' : 'Pawtine keeps walks, meds, vaccinations, vet bills and records in one calm iPhone app. Barcode food checks now, AI food scanner coming soon.'} jsonLd={jsonLd}>
+  <script type="application/json" id="home-data" set:html={JSON.stringify(clientData)} />
+
+  <!-- Hero -->
+  <section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px;">
+    <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+      <span style="align-self: flex-start; padding: 8px 16px; border-radius: 999px; background: #FFE3D6; color: #9A3A26; font-size: 13px; font-weight: 900; letter-spacing: .6px;">FOR DOGS AND CATS · ON IPHONE</span>
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(44px, 6vw, 78px); line-height: 1.02; letter-spacing: -1.5px;">{aiScannerLive ? 'Snap any food. Know' : 'Coming soon to Pawtine: know'} if your <em id="hero-word" class="pop" style="display: inline-block; color: #E2583D; font-weight: 500; border-bottom: 5px solid #FFC9B3;">{WORDS[0]}</em> can eat it.</h1>
+      <p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.6; color: #6B4F47;">{aiScannerLive ? 'Pawtine’s AI scanner tells you in seconds' : 'Pawtine’s AI scanner is on its way. Soon it will tell you in seconds'} if a food is safe, careful or dangerous for your dog or cat. Packaged food? Scan the barcode. Plus walks, meds, vet bills and records, all in one calm app.</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px;">
+        <AppStoreButton campaign="home-hero" />
+        <a class="hit" href="#scanner" style="font-size: 16px; font-weight: 800; color: #C9452E;"><span>{aiScannerLive ? 'See the AI scanner' : 'See what’s coming'}<Arrow dir="down" /></span></a>
+      </div>
+      <span style="font-size: 14px; font-weight: 700; color: #84685F;">Free to download · Made in Brisbane, with one very opinionated cavoodle</span>
+    </div>
+    <div style="flex: 1 1 420px; min-width: 0; position: relative; height: 640px; display: flex; justify-content: center; align-items: center;">
+      <div aria-hidden="true" style="position: absolute; width: 470px; height: 470px; border-radius: 50%; background: linear-gradient(150deg, #F2805F, #C9452E); opacity: .9;"></div>
+      <div role="group" aria-label="Pawtine food scanner example" style="position: relative; width: 290px; border-radius: 46px; border: 10px solid #2A1E1B; box-shadow: 0 40px 80px rgba(59,42,38,.35); overflow: hidden; background: #FFF6EF; display: flex; flex-direction: column;">
+        <div style="padding: 22px 18px 12px; display: flex; align-items: center; gap: 8px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#E2583D"><path d={sparkle}></path></svg><span style="font-size: 17px; font-weight: 900; white-space: nowrap;">AI Food Scanner</span><ComingSoon class="soon-push" /></div>
+        <div style="position: relative; margin: 0 14px; height: 250px; border-radius: 22px; background: radial-gradient(circle at 50% 45%, #6A4A40 0%, #3A2925 75%); display: flex; align-items: center; justify-content: center; overflow: hidden;">
+          <span data-hero-food="grapes" class="pop" style="display: flex;" hidden={hero0.key !== 'grapes'}><svg role="img" aria-label="Grapes" width="120" height="130" viewBox="0 0 120 130"><path d="M60 8c0 10-4 14-8 18" stroke="#6E8B3D" stroke-width="5" fill="none" stroke-linecap="round"></path><circle cx="40" cy="40" r="15" fill="#7B4FB0"></circle><circle cx="68" cy="38" r="15" fill="#6A3F9E"></circle><circle cx="54" cy="62" r="15" fill="#7B4FB0"></circle><circle cx="82" cy="62" r="14" fill="#5E3590"></circle><circle cx="30" cy="66" r="14" fill="#6A3F9E"></circle><circle cx="44" cy="88" r="14" fill="#5E3590"></circle><circle cx="70" cy="88" r="14" fill="#7B4FB0"></circle><circle cx="57" cy="110" r="13" fill="#6A3F9E"></circle></svg></span>
+          <span data-hero-food="banana" class="pop" style="display: flex;" hidden={hero0.key !== 'banana'}><svg role="img" aria-label="A banana" width="170" height="125" viewBox="0 0 150 110"><path d="M18 30c10 40 50 66 100 56 10-2 16-8 18-14-30 14-74 2-98-38z" fill="#F6C445"></path><path d="M18 30c-4-6-2-12 4-12l4 6z" fill="#7A5A1E"></path></svg></span>
+          <span data-hero-food="cheese" class="pop" style="display: flex;" hidden={hero0.key !== 'cheese'}><svg role="img" aria-label="A wedge of cheese" width="150" height="120" viewBox="0 0 150 120"><path d="M10 90L120 30l20 60z" fill="#F6C445"></path><path d="M10 90h130v18H10z" fill="#E9B23A"></path><circle cx="70" cy="74" r="7" fill="#E0A42E"></circle><circle cx="102" cy="58" r="5" fill="#E0A42E"></circle><circle cx="112" cy="82" r="6" fill="#E0A42E"></circle></svg></span>
+          <div aria-hidden="true" class="scan3" style="position: absolute; left: 16px; right: 16px; height: 3px; border-radius: 3px; background: #F2805F; box-shadow: 0 0 14px #F2805F;"></div>
+          <div aria-hidden="true" style="position: absolute; inset: 14px; border: 3px solid rgba(255,255,255,.7); border-radius: 16px;"></div>
+        </div>
+        <div style="margin: 14px; padding: 16px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 10px 24px rgba(120,60,40,.1); display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;"><span id="hf-name" style="font-size: 17px; font-weight: 900;">{hero0.name}, for Milo</span><span id="hf-verdict" style={`padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 900; background: ${heroV[1]}; color: ${heroV[2]};`}>{heroV[0]}</span></div>
+          <div id="hf-meter" aria-hidden="true" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;">{[1, 2, 3].map((n) => <span style={`height: 8px; border-radius: 999px; background: ${heroLvl >= n ? heroV[2] : METER_OFF};`}></span>)}</div>
+          <span id="hf-reason" style="font-size: 13px; font-weight: 700; color: #6B4F47; line-height: 1.45;">{hero0.reason}</span>
+        </div>
+        <div aria-hidden="true" style="margin: 0 14px 18px; height: 46px; border-radius: 16px; background: #E2583D; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900;">Scan another food</div>
+      </div>
+      <div class="float1" style="position: absolute; left: 0; top: 90px; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 20px; background: rgba(255,255,255,.88); box-shadow: 0 16px 34px rgba(90,40,25,.18);"><span style="width: 36px; height: 36px; border-radius: 12px; background: #FFE3D6; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9452E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></span><span style="display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 900;">Flea treatment</span><span style="font-size: 12px; font-weight: 700; color: #84685F;">Due tomorrow</span></span></div>
+      <div class="float2" style="position: absolute; right: 0; top: 250px; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 20px; background: rgba(255,255,255,.9); box-shadow: 0 16px 34px rgba(90,40,25,.18);"><span style="width: 36px; height: 36px; border-radius: 12px; background: #FFE3D6; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9452E" stroke-width="2.2" stroke-linecap="round"><path d="M4 7v10M7 7v10M10 7v10M14 7v10M17 7v10M20 7v10"></path></svg></span><span style="display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 900;">Barcode scan</span><span style="font-size: 12px; font-weight: 700; color: #84685F;">Treat ingredients checked</span></span></div>
+      <div class="float3" style="position: absolute; left: 20px; bottom: 80px; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 999px; background: rgba(255,255,255,.9); box-shadow: 0 16px 34px rgba(90,40,25,.18);"><img src="/images/milo-avatar.webp" alt="" width="38" height="38" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover;" /><span style="font-size: 14px; font-weight: 900;">Milo's walk · done</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F7D4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+    </div>
+  </section>
+
+  <!-- Ribbon -->
+  <div aria-hidden="true" style="background: #3B2A26; color: #FFE3D6; padding: 18px 0; overflow: hidden; transform: rotate(-1.2deg); margin: 0 -20px;">
+    <div class="ribbon" style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 24px;">
+      {[0, 1].map(() => ribbonWords.map((w) => <><span>{w}</span><span style="color: #F2805F;">✦</span></>))}
+    </div>
+  </div>
+
+  <!-- AI scanner -->
+  <section id="scanner" style="max-width: 1200px; margin: 0 auto; padding: 100px 24px 20px;">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 36px;">
+      <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px;">
+        <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: #C94E36; color: #FFFFFF; font-size: 13px; font-weight: 900; letter-spacing: .6px;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF"><path d={sparkle}></path><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"></path></svg>THE AI FOOD SCANNER</span>
+        <ComingSoon />
+        <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(36px, 4.4vw, 58px); line-height: 1.02;">Snap a photo. <em style="color: #E2583D; font-weight: 500;">Get a straight answer.</em></h2>
+      </div>
+      <p style="margin: 0; max-width: 380px; font-size: 17px; line-height: 1.6; color: #6B4F47;">The dropped grape. The leftover pizza crust. The puppy eyes at dinner. Point your camera at it and Pawtine tells you if it's okay, for your dog or your cat.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch;">
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+        {STEPS.map(([title, text], i) => (
+          <button type="button" data-step={i} aria-pressed={i === step0 ? 'true' : 'false'} class="tick" style={stepStyle(i === step0)}>
+            <span data-step-num aria-hidden="true" style={`font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 40px; line-height: 1; color: ${i === step0 ? '#E2583D' : '#D7B3A5'}; width: 36px; flex-shrink: 0;`}>{i + 1}</span>
+            <span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 19px; font-weight: 900;"><span class="sr-only">Step {i + 1}: </span>{title}</span><span style="font-size: 15px; line-height: 1.55; color: #6B4F47;">{text}</span></span>
+          </button>
+        ))}
+      </div>
+      <div style="flex: 1 1 420px; min-width: 0; border-radius: 36px; background: linear-gradient(150deg, #F2805F 0%, #E2583D 55%, #C9452E 100%); padding: 36px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; min-height: 440px;">
+        <div aria-hidden="true" style="position: absolute; left: -70px; top: -70px; width: 260px; height: 260px; border-radius: 50%; background: rgba(255,255,255,.12);"></div>
+        <div data-step-panel="0" class="pop" hidden={step0 !== 0} style="position: relative; width: 100%; max-width: 360px; border-radius: 28px; background: #2A1E1B; padding: 22px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 30px 60px rgba(59,42,38,.3);">
+          <span style="font-size: 14px; font-weight: 900; color: #F2C9B9;">Point the camera at the food</span>
+          <div style="position: relative; height: 210px; border-radius: 20px; background: radial-gradient(circle at 50% 45%, #6A4A40 0%, #3A2925 75%); display: flex; align-items: center; justify-content: center; overflow: hidden;">
+            <svg role="img" aria-label="A banana" width="150" height="110" viewBox="0 0 150 110"><path d="M18 30c10 40 50 66 100 56 10-2 16-8 18-14-30 14-74 2-98-38z" fill="#F6C445"></path><path d="M18 30c-4-6-2-12 4-12l4 6z" fill="#7A5A1E"></path><path d="M136 72c3-1 6 0 7 3l-6 2z" fill="#7A5A1E"></path></svg>
+            <div aria-hidden="true" class="scan" style="position: absolute; left: 18px; right: 18px; height: 3px; border-radius: 3px; background: #F2805F; box-shadow: 0 0 14px #F2805F;"></div>
+            <div aria-hidden="true" style="position: absolute; inset: 16px; border: 3px solid rgba(255,255,255,.7); border-radius: 16px;"></div>
+          </div>
+          <span style="font-size: 14px; font-weight: 700; color: #D9BFB5;">Fruit, leftovers, snacks, plants on the floor. One tap.</span>
+        </div>
+        <div data-step-panel="1" class="pop" hidden={step0 !== 1} style="position: relative; width: 100%; max-width: 360px; border-radius: 28px; background: #FFF6EF; padding: 26px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 60px rgba(59,42,38,.3);">
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 900; color: #84685F;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#E2583D"><path d={sparkle}></path></svg>AI is looking…</span>
+          <div style="display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 18px; background: #FFFFFF;"><svg aria-hidden="true" width="56" height="42" viewBox="0 0 150 110"><path d="M18 30c10 40 50 66 100 56 10-2 16-8 18-14-30 14-74 2-98-38z" fill="#F6C445"></path></svg><span style="display: flex; flex-direction: column;"><span style="font-size: 13px; font-weight: 800; color: #84685F;">Looks like</span><span style="font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600;">Banana</span></span></div>
+          <span style="font-size: 14px; font-weight: 700; color: #6B4F47; line-height: 1.5;">Then it checks that food against your pet: dog or cat.</span>
+        </div>
+        <div data-step-panel="2" class="pop" hidden={step0 !== 2} style="position: relative; width: 100%; max-width: 360px; border-radius: 28px; background: #FFF6EF; padding: 26px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 60px rgba(59,42,38,.3);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;"><span style="font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600;">{STEP3_FOOD.name}, for Milo</span><span style={`padding: 7px 12px; border-radius: 999px; background: ${V[STEP3_FOOD.verdict][1]}; color: ${V[STEP3_FOOD.verdict][2]}; font-size: 12px; font-weight: 900;`}>{V[STEP3_FOOD.verdict][0]}</span></div>
+          <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;">{[1, 2, 3].map((n) => <span style={`height: 10px; border-radius: 999px; background: ${LEVEL[STEP3_FOOD.verdict] >= n ? V[STEP3_FOOD.verdict][2] : METER_OFF};`}></span>)}</div>
+          <span style="font-size: 15px; font-weight: 700; color: #5A4540; line-height: 1.5;">{STEP3_FOOD.reason}</span>
+          <span style="font-size: 13px; font-weight: 700; color: #84685F; line-height: 1.5;">If something is dangerous and they've already eaten it, Pawtine tells you to call your vet straight away.</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 28px; border-radius: 32px; background: #FFFFFF; box-shadow: 0 14px 34px rgba(120,60,40,.09); padding: 32px clamp(24px, 4vw, 44px); display: flex; flex-wrap: wrap; align-items: center; gap: 32px;">
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+        <span style="align-self: flex-start; padding: 7px 14px; border-radius: 999px; background: #FFE3D6; color: #9A3A26; font-size: 12px; font-weight: 900; letter-spacing: .6px;">PLUS: BARCODE SCANNER</span>
+        <h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(28px, 3vw, 38px); line-height: 1.1;">Packaged food or treats? <em style="color: #E2583D; font-weight: 500;">Scan the barcode.</em></h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #6B4F47;">Pawtine looks up the product and screens the ingredient list for things pets shouldn't have. Perfect in the shop aisle, or before switching to a new brand.</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #84685F;"><span style="font-weight: 900; color: #C9452E;">How: </span>open AI Scan, tap Barcode, then point at the barcode or type the number in.</p>
+        <span style="font-size: 13px; font-weight: 700; color: #84685F;">An automated screening aid, not a safety guarantee. Always confirm with your vet before feeding something new.</span>
+      </div>
+      <div style="flex: 0 1 220px; display: flex; justify-content: center;"><img src="/images/barcode-screen.webp" alt="Pawtine barcode scanner result: a chocolate protein powder flagged as containing a known hazard, with a button to call the Animal Poisons Helpline" width="440" height="983" loading="lazy" decoding="async" style="width: 200px; height: auto; border-radius: 30px; border: 7px solid #2A1E1B; transform: rotate(4deg); box-shadow: 0 24px 46px rgba(59,42,38,.25);" /></div>
+    </div>
+  </section>
+
+  <!-- Food checker -->
+  <section id="checker" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 40px;">
+    <div style="border-radius: 40px; background: #2A1E1B; color: #FFF1E8; padding: 56px clamp(24px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+        <span style="font-size: 13px; font-weight: 900; letter-spacing: .8px; color: #F2805F;">TRY SOME ANSWERS</span>
+        <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(36px, 4vw, 52px); line-height: 1.05;">Can my pet <em style="color: #F2805F; font-weight: 500;">eat this?</em></h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D9BFB5;">{aiScannerLive ? 'Here are a few of the answers the AI scanner gives. Pick your pet and a food. In the app, you just point your camera.' : 'Here are a few of the answers the AI scanner will give. Pick your pet and a food. When it launches in the app, you’ll just point your camera.'}</p>
+        <ComingSoon />
+        <div role="group" aria-label="Pet" style="display: flex; gap: 8px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.08); align-self: flex-start;">
+          <button type="button" data-species="dog" aria-pressed={species0 === 'dog' ? 'true' : 'false'} style={speciesStyle(species0 === 'dog')}>Dog</button>
+          <button type="button" data-species="cat" aria-pressed={species0 === 'cat' ? 'true' : 'false'} style={speciesStyle(species0 === 'cat')}>Cat</button>
+        </div>
+        <div role="group" aria-label="Food" style="display: flex; flex-wrap: wrap; gap: 10px;">
+          {CHECKER.map((f) => (
+            <button type="button" data-food={f.key} aria-pressed={f.key === food0.key ? 'true' : 'false'} style={chipStyle(f.key === food0.key)}>{f.name}</button>
+          ))}
+        </div>
+      </div>
+      <div style="flex: 1 1 380px; min-width: 0; border-radius: 30px; background: #FFF6EF; color: #3B2A26; padding: 32px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 30px 60px rgba(0,0,0,.35);">
+        <div aria-live="polite" style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+            <span style="font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 600;"><span id="sel-name">{food0.name}</span>, for a <span id="sel-species">{species0}</span></span>
+            <span id="sel-verdict" style={`padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 900; letter-spacing: .6px; background: ${selV[1]}; color: ${selV[2]};`}>{selV[0]}</span>
+          </div>
+          <div id="sel-meter" aria-hidden="true" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;">{[1, 2, 3].map((n) => <span style={`height: 10px; border-radius: 999px; background: ${selLvl >= n ? selV[2] : METER_OFF};`}></span>)}</div>
+          <p id="sel-reason" style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A4540;">{sel[1]}</p>
+        </div>
+        <div style="height: 1px; background: #F0DDD2;"></div>
+        <span style="font-size: 13px; font-weight: 700; color: #84685F;">General guidance, not veterinary advice. If your pet ate something toxic, call your vet or an emergency vet now.</span>
+        <a href={`${APP_STORE_URL}?ct=home-checker`} rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 999px; background: #C94E36; color: #FFFFFF; text-decoration: none; font-weight: 900;"><span>{aiScannerLive ? 'Scan any food in Pawtine' : 'Coming soon to Pawtine'}<Arrow /></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Try a day with Milo -->
+  <section style="max-width: 1200px; margin: 0 auto; padding: 60px 24px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px;">
+    <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+      <span style="font-size: 13px; font-weight: 900; letter-spacing: .8px; color: #C9452E;">GO ON, TAP IT</span>
+      <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(34px, 4vw, 52px); line-height: 1.05;">Try a day <em style="color: #E2583D; font-weight: 500;">with Milo.</em></h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #6B4F47;">Tick off his routine and watch the day fill up. That little feeling of “sorted” is what Pawtine gives you every morning.</p>
+      <button type="button" id="reset-day" style="align-self: flex-start; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #E8C9BC; background: transparent; color: #6B4F47; font-size: 14px; font-weight: 800;">Start the day again</button>
+    </div>
+    <div style="flex: 1 1 400px; min-width: 0; border-radius: 34px; padding: 26px; background: rgba(255,255,255,.75); border: 1px solid #FFFFFF; box-shadow: 0 24px 50px rgba(120,60,40,.12); display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <img src="/images/milo-avatar.webp" alt="" width="52" height="52" style="width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px #E2583D;" />
+        <div style="flex-grow: 1; display: flex; flex-direction: column;"><span style="font-size: 13px; font-weight: 800; color: #84685F;">Today</span><span style="font-size: 20px; font-weight: 900;">Milo's day</span></div>
+        <span aria-live="polite" style="font-size: 15px; font-weight: 900; color: #C9452E;"><span id="done-count">0</span> of 4 done</span>
+      </div>
+      <div style="height: 12px; border-radius: 999px; background: #F6E3D8; overflow: hidden;"><div id="day-bar" style="height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #F2805F, #C9452E); transition: width .4s ease;"></div></div>
+      {TASKS.map(([key, name, when]) => (
+        <button type="button" class="tick" data-task={key} aria-pressed="false" style="display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px; border-radius: 20px; border: none; text-align: left; background: #FFFFFF; color: #3B2A26;">
+          <span data-ring style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 2.5px solid #E2583D; background: transparent; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <span style="flex-grow: 1; display: flex; flex-direction: column;"><span data-name style="font-size: 16px; font-weight: 900; text-decoration: none;">{name}</span><span style="font-size: 13px; font-weight: 700; color: #84685F;">{when}</span></span>
+        </button>
+      ))}
+      <div id="all-done" class="pop" role="status" hidden style="padding: 14px 18px; border-radius: 20px; background: #3B2A26; color: #FFF6EF; font-size: 16px; font-weight: 800;">All done. Milo approves, and is now asleep on your side of the couch.</div>
+    </div>
+  </section>
+
+  <!-- App tour (screenshots in public/images/app/, data in src/lib/home-data.ts) -->
+  <section id="tour" class="tour" aria-labelledby="tour-title">
+    <div class="tour-head">
+      <span class="tour-eyebrow">TAKE THE TOUR</span>
+      <h2 id="tour-title">Ten screens. <em>One calm app.</em></h2>
+      <p>Swipe through Pawtine, or tap a feature to jump straight to it.</p>
+    </div>
+    <div class="tour-chips" role="group" aria-label="Choose a screen">
+      {TOUR.map((s, i) => (
+        <button type="button" class="tour-chip" data-tour-go={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`tour-${s.key}`}>
+          <span class="tour-chip-fill" aria-hidden="true"></span><span class="tour-chip-label">{s.label}</span>
+        </button>
+      ))}
+    </div>
+    <div class="tour-stage">
+      <div class="tour-track" data-tour-track tabindex="0" role="region" aria-label="Pawtine app screenshots, scroll sideways">
+        {TOUR.map((s, i) => (
+          <figure class="tour-card" id={`tour-${s.key}`} data-tour-card={i} data-pos={i === 0 ? 'active' : 'after'}>
+            <img
+              src={`/images/app/${s.key}-400.webp`}
+              srcset={`/images/app/${s.key}-400.webp 400w, /images/app/${s.key}-800.webp 800w`}
+              sizes="(max-width: 600px) 72vw, 330px"
+              width="400" height="869"
+              alt={s.alt}
+              loading={i < 3 ? 'eager' : 'lazy'}
+              decoding="async"
+              draggable="false"
+            />
+            <figcaption>{s.ai && <ComingSoon class="soon-center" />}<strong>{s.title}</strong><span>{s.text}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+    <div class="tour-foot">
+      <button type="button" class="tour-arrow prev" data-tour-step="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+      <span class="tour-count"><span data-tour-count>1</span> / {TOUR.length}</span>
+      <button type="button" class="tour-arrow next" data-tour-step="1" aria-label="Next screen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+      <button type="button" class="tour-play" data-tour-play aria-pressed="false" hidden>Pause tour</button>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px;">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px;">
+      <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; max-width: 640px;">And everything else <em style="color: #E2583D; font-weight: 500;">your pet needs.</em></h2>
+      <p style="margin: 0; max-width: 360px; font-size: 16px; line-height: 1.6; color: #6B4F47;">Daily care, health records, costs and the just-in-case stuff, all in one place.</p>
+    </div>
+    <div role="group" aria-label="Feature groups" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px;">
+      {Object.entries(TABS).map(([key, [label]]) => (
+        <button type="button" data-tab={key} aria-pressed={key === tab0 ? 'true' : 'false'} aria-controls={`tab-${key}`} class="tick" style={tabStyle(key === tab0)}>{label}</button>
+      ))}
+    </div>
+    {Object.entries(TABS).map(([key, [, items]]) => (
+      <div id={`tab-${key}`} data-tab-panel={key} hidden={key !== tab0} style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;">
+        {items.map(([name, value, how]) => (
+          <div class="lift pop" style="border-radius: 28px; padding: 24px; background: #FFFFFF; box-shadow: 0 10px 26px rgba(120,60,40,.08); display: flex; flex-direction: column; gap: 10px;">
+            <h3 style="margin: 0; font-size: 19px; font-weight: 900;">{name}</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B2A26;">{value}</p>
+            <p style="margin: 0; padding-top: 10px; border-top: 1px solid #F3E4DA; font-size: 14px; line-height: 1.5; color: #84685F;"><span style="font-weight: 900; color: #C9452E;">How: </span>{how}</p>
+          </div>
+        ))}
+      </div>
+    ))}
+  </section>
+
+  <!-- Our story -->
+  <section id="story" style="max-width: 1200px; margin: 0 auto; padding: 60px 24px 90px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px;">
+    <div style="flex: 1 1 380px; min-width: 0; position: relative; display: flex; justify-content: center;">
+      <img src={miloStory.src} alt="Milo the cavoodle waiting by the door" width={miloStory.width} height={miloStory.height} loading="lazy" decoding="async" style="width: 100%; height: auto; max-width: 440px; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 220px 220px 36px 36px; box-shadow: 0 30px 60px rgba(59,42,38,.22);" />
+      <div style="position: absolute; right: 8%; bottom: 36px; transform: rotate(-6deg); padding: 14px 20px; border-radius: 18px; background: #3B2A26; color: #FFF6EF; box-shadow: 0 16px 30px rgba(59,42,38,.3);"><span style="display: block; font-size: 12px; font-weight: 800; color: #F2805F; letter-spacing: .6px;">MEET MILO</span><span style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 20px;">Chief Executive Pup</span></div>
+    </div>
+    <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+      <span style="font-size: 13px; font-weight: 900; letter-spacing: .8px; color: #C9452E;">OUR STORY</span>
+      <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(34px, 4vw, 52px); line-height: 1.05;">Built for Milo. <em style="color: #E2583D; font-weight: 500;">Shared with you.</em></h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #6B4F47;">Pawtine started with one very demanding cavoodle in Brisbane and a fridge covered in sticky notes. Now his walks, meds, vet visits and treats live in one calm app, and your pet's can too.</p>
+      <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #6B4F47;">It's made by one person, for owners who want to get the little things right without the stress.</p>
+    </div>
+  </section>
+
+  <!-- Set up -->
+  <section style="max-width: 1200px; margin: 0 auto; padding: 20px 24px 90px;">
+    <h2 style="margin: 0 0 32px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 44px);">Set up in two minutes</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;">
+      {[
+        ['1', 'Add your pet', 'Name, photo, breed and birthday. Dogs and cats welcome.'],
+        ['2', 'Set the routine', 'Walks, meals, meds and vaccinations, on their schedule.'],
+        ['3', 'Relax', 'Pawtine nudges you at the right time. Your pet takes the credit.'],
+      ].map(([n, title, text]) => (
+        <div style="border-radius: 28px; padding: 28px; background: rgba(255,255,255,.7); border: 1px solid #FFFFFF; display: flex; flex-direction: column; gap: 10px;"><span aria-hidden="true" style="font-family: Fraunces, Georgia, serif; font-size: 48px; font-style: italic; color: #E2583D; line-height: 1;">{n}</span><h3 style="margin: 0; font-size: 19px; font-weight: 900;">{title}</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #6B4F47;">{text}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Owners are asking -->
+  <section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 90px;">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px;">
+      <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 44px);">Owners are asking</h2>
+      <a class="hit" href="/can-my-pet-eat/" style="font-size: 16px; font-weight: 800;"><span>All food guides<Arrow /></span></a>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+      {askingLinks.map((l) => (
+        <a href={l.href} class="lift" style="padding: 16px 22px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 8px 20px rgba(120,60,40,.07); color: #3B2A26; text-decoration: none; font-size: 16px; font-weight: 800;">{l.label}<Arrow /></a>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ (also sent as FAQPage structured data) -->
+  <section id="faq" class="faq" aria-labelledby="faq-title">
+    <div class="faq-intro">
+      <span class="tour-eyebrow">GOOD QUESTIONS</span>
+      <h2 id="faq-title">Everything owners <em>ask us.</em></h2>
+      <p>Still curious? <a href={LEGAL.support}>Get in touch</a>.</p>
+    </div>
+    <div class="faq-list">
+      {FAQ.map(([q, a], i) => (
+        <details class="faq-item" open={i === 0}>
+          <summary><span>{q}</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 80px;">
+    <div style="position: relative; overflow: hidden; border-radius: 40px; padding: 64px clamp(24px, 6vw, 72px); background: linear-gradient(140deg, #E17758 0%, #E2583D 55%, #C9452E 100%); color: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; gap: 32px;">
+      <div aria-hidden="true" style="position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: rgba(255,255,255,.12);"></div>
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; position: relative;">
+        <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(34px, 4vw, 54px); line-height: 1.05;">Give your pet the routine <em style="font-weight: 500;">they deserve.</em></h2>
+        <p style="margin: 0; font-size: 19px; font-weight: 700;">Free on the App Store. Pawtine Plus unlocks the extras.</p>
+      </div>
+      <div style="position: relative;"><AppStoreButton variant="light" campaign="home-cta" /></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initHome } from '../scripts/home';
+  initHome();
+</script>

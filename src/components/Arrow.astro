@@ -1,0 +1,11 @@
+---
+// Bold arrow drawn as SVG: U+2192 isn't in Nunito's Google Fonts subsets, so the text glyph
+// falls back to a different system font on every platform.
+interface Props {
+  dir?: 'right' | 'down';
+  size?: number;
+}
+const { dir = 'right', size = 15 } = Astro.props;
+const d = dir === 'down' ? 'M12 4v15M6 13l6 6 6-6' : 'M4 12h15M13 6l6 6-6 6';
+---
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: -2px; margin-left: 3px;"><path d={d}></path></svg>

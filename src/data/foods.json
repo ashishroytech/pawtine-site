@@ -1,0 +1,4295 @@
+{
+  "_note": "Imported from the app's pet_food_safety table (186 foods) by scripts/import-foods.mjs. Re-run that script with a new CSV export to update; edits made here by hand are overwritten. last_reviewed comes from updated_at.",
+  "foods": [
+    {
+      "slug": "almonds",
+      "name": "Almonds",
+      "aliases": [
+        "almond"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "High in fat; can cause vomiting, diarrhoea and possibly pancreatitis. RSPCA lists nuts as harmful to dogs.",
+      "cat_reason": "High in fat; can cause vomiting, diarrhoea and possibly pancreatitis. RSPCA lists nuts as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "apple",
+      "name": "Apple",
+      "aliases": [
+        "apples"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "Remove the core and seeds.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "apricot",
+      "name": "Apricot",
+      "aliases": [
+        "apricots"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "RSPCA names apricot stones as harmful.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "asparagus",
+      "name": "Asparagus",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "avocado",
+      "name": "Avocado",
+      "aliases": [
+        "avocados",
+        "avo"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists avocado as harmful to dogs.",
+      "cat_reason": "RSPCA lists avocado as harmful to cats.",
+      "notes": "The stone is also listed as harmful.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "bacon",
+      "name": "Bacon",
+      "aliases": [
+        "rasher",
+        "bacon rashers"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Very fatty. RSPCA lists fatty foods as harmful; fat may be linked to pancreatitis.",
+      "cat_reason": "Very fatty. RSPCA lists fatty foods as harmful; fat may be linked to pancreatitis.",
+      "notes": "Also a cured, salty meat.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "baked-beans",
+      "name": "Baked beans",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Often salty and may contain onion.",
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "banana",
+      "name": "Banana",
+      "aliases": [
+        "bananas"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "beer",
+      "name": "Beer",
+      "aliases": [
+        "lager",
+        "ale",
+        "hops"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Alcohol is harmful, and RSPCA says hops in beer are toxic to dogs.",
+      "cat_reason": "Alcohol can cause vomiting, breathing problems, tremors, coma and death.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "beetroot",
+      "name": "Beetroot",
+      "aliases": [
+        "beet",
+        "beets"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "black-pepper",
+      "name": "Black pepper",
+      "aliases": [
+        "pepper"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "blackberries",
+      "name": "Blackberries",
+      "aliases": [
+        "blackberry"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not named by our sources. RSPCA warns that berries and seeds can cause blockages and some contain toxic compounds.",
+      "cat_reason": "Not named by our sources. RSPCA warns that berries and seeds can cause blockages and some contain toxic compounds.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "blueberries",
+      "name": "Blueberries",
+      "aliases": [
+        "blueberry"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not named by our sources. RSPCA warns that berries and seeds can cause blockages and some contain toxic compounds.",
+      "cat_reason": "Not named by our sources. RSPCA warns that berries and seeds can cause blockages and some contain toxic compounds.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "brazil-nuts",
+      "name": "Brazil nuts",
+      "aliases": [
+        "brazil nut"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists nuts as harmful to dogs.",
+      "cat_reason": "RSPCA lists nuts as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "bread",
+      "name": "Bread",
+      "aliases": [
+        "white bread",
+        "toast",
+        "wholemeal bread",
+        "sourdough"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Baked bread isn't covered by our sources. Raw bread dough is dangerous.",
+      "cat_reason": "Baked bread isn't covered by our sources. Raw bread dough is dangerous.",
+      "notes": "Plain only. Never raw dough, garlic bread or fruit bread.",
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "bread-dough",
+      "name": "Bread dough",
+      "aliases": [
+        "yeast dough",
+        "raw dough",
+        "pizza dough",
+        "uncooked dough"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Raw yeast dough can rise in the stomach, cause dangerous bloating and produce alcohol.",
+      "cat_reason": "Raw yeast dough can rise in the stomach, cause dangerous bloating and produce alcohol.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "breakfast-cereal",
+      "name": "Breakfast cereal",
+      "aliases": [
+        "cereal",
+        "cornflakes",
+        "weet-bix",
+        "weetbix"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Check for raisins and chocolate.",
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "broccoli",
+      "name": "Broccoli",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "brussels-sprouts",
+      "name": "Brussels sprouts",
+      "aliases": [
+        "brussel sprouts",
+        "sprouts"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "butter",
+      "name": "Butter",
+      "aliases": [
+        "margarine"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists butter and fatty foods as harmful to dogs.",
+      "cat_reason": "RSPCA lists butter and fatty foods as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cabbage",
+      "name": "Cabbage",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cake",
+      "name": "Cake",
+      "aliases": [
+        "cakes",
+        "biscuits",
+        "cookies",
+        "muffin",
+        "cupcake"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by our sources. Often sugary; check for chocolate, raisins, nuts and xylitol.",
+      "cat_reason": "Not covered by our sources. Often sugary; check for chocolate, raisins, nuts and xylitol.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "capsicum",
+      "name": "Capsicum",
+      "aliases": [
+        "bell pepper",
+        "red pepper",
+        "green pepper"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "carrot",
+      "name": "Carrot",
+      "aliases": [
+        "carrots"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA suggests small amounts of cooked carrot, or frozen carrot cubes, as a treat.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Cut into small pieces: RSPCA lists large chunks of vegetables as harmful.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cashews",
+      "name": "Cashews",
+      "aliases": [
+        "cashew"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists nuts as harmful to dogs.",
+      "cat_reason": "RSPCA lists nuts as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cauliflower",
+      "name": "Cauliflower",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "celery",
+      "name": "Celery",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cheese",
+      "name": "Cheese",
+      "aliases": [
+        "cheddar",
+        "mozzarella",
+        "parmesan",
+        "cheese slice",
+        "tasty cheese"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Pets digest lactose poorly, so dairy can cause diarrhoea or stomach upset.",
+      "cat_reason": "Pets digest lactose poorly, so dairy can cause diarrhoea or stomach upset.",
+      "notes": "A small piece at most.",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cherries",
+      "name": "Cherries",
+      "aliases": [
+        "cherry"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "Never give the stones.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "chewing-gum",
+      "name": "Chewing gum",
+      "aliases": [
+        "sugar-free gum",
+        "gum",
+        "sugar free gum"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Gum often contains xylitol, which can cause low blood sugar and liver damage.",
+      "cat_reason": "Gum often contains xylitol, which can cause low blood sugar and liver damage.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "chicken-jerky",
+      "name": "Chicken jerky",
+      "aliases": [
+        "jerky treats",
+        "chicken jerky treats"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA links some chicken jerky treats to illness, mostly in small dogs.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I know before feeding dog treats?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/dogs/caring-for-my-dog/what-should-i-know-before-feeding-dog-treats"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "chicken-skin",
+      "name": "Chicken skin",
+      "aliases": [
+        "crackling",
+        "pork crackling"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Very fatty. RSPCA lists fatty foods as harmful; fat may be linked to pancreatitis.",
+      "cat_reason": "Very fatty. RSPCA lists fatty foods as harmful; fat may be linked to pancreatitis.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "chilli",
+      "name": "Chilli",
+      "aliases": [
+        "chili",
+        "chilli pepper",
+        "jalapeno",
+        "hot pepper"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists spicy foods among foods harmful to pets.",
+      "cat_reason": "RSPCA lists spicy foods among foods harmful to pets.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "chives",
+      "name": "Chives",
+      "aliases": [
+        "chive"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Damages red blood cells and can cause anaemia.",
+      "cat_reason": "Damages red blood cells and can cause anaemia. Cats are even more sensitive than dogs.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "chocolate",
+      "name": "Chocolate",
+      "aliases": [
+        "milk chocolate",
+        "chocolate bar",
+        "choc"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Contains theobromine and caffeine, which can cause vomiting, an abnormal heart rhythm, seizures and death.",
+      "cat_reason": "Contains theobromine and caffeine, which can cause vomiting, an abnormal heart rhythm, seizures and death.",
+      "notes": "Darker chocolate is more dangerous.",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "chocolate-chip-cookies",
+      "name": "Chocolate chip cookies",
+      "aliases": [
+        "choc chip cookies",
+        "chocolate biscuits",
+        "brownie",
+        "chocolate cake"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Contains chocolate, which can cause vomiting, an abnormal heart rhythm and seizures.",
+      "cat_reason": "Contains chocolate, which can cause vomiting, an abnormal heart rhythm and seizures.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "chocolate-spread",
+      "name": "Chocolate spread",
+      "aliases": [
+        "nutella",
+        "chocolate hazelnut spread"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Contains chocolate and nuts, both harmful to dogs.",
+      "cat_reason": "Contains chocolate and nuts, both harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "christmas-cake",
+      "name": "Christmas cake",
+      "aliases": [
+        "fruit cake",
+        "christmas pudding",
+        "plum pudding",
+        "mince pie"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA names Christmas cake and pudding as harmful: they contain grapes, raisins or sultanas.",
+      "cat_reason": "RSPCA names Christmas cake as harmful: it contains grapes, raisins or sultanas.",
+      "notes": "Often contains alcohol too.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cinnamon",
+      "name": "Cinnamon",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cocoa-powder",
+      "name": "Cocoa powder",
+      "aliases": [
+        "cacao",
+        "cocoa",
+        "baking chocolate",
+        "hot chocolate",
+        "drinking chocolate"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Contains theobromine and caffeine, which can cause vomiting, an abnormal heart rhythm, seizures and death. Cocoa powder and baking chocolate have the most.",
+      "cat_reason": "Contains theobromine and caffeine, which can cause vomiting, an abnormal heart rhythm, seizures and death. Cocoa powder and baking chocolate have the most.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "coconut",
+      "name": "Coconut",
+      "aliases": [
+        "coconut flesh",
+        "desiccated coconut"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Small amounts are unlikely to cause serious harm, but the flesh and milk can upset the stomach.",
+      "cat_reason": "Small amounts are unlikely to cause serious harm, but the flesh and milk can upset the stomach.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "coconut-oil",
+      "name": "Coconut oil",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Small amounts are unlikely to cause serious harm, but the oils can upset the stomach.",
+      "cat_reason": "Small amounts are unlikely to cause serious harm, but the oils can upset the stomach.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "coconut-water",
+      "name": "Coconut water",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "ASPCA says small amounts of coconut products are unlikely to cause serious harm, but can upset the stomach.",
+      "cat_reason": "ASPCA says small amounts of coconut products are unlikely to cause serious harm, but can upset the stomach.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "coffee",
+      "name": "Coffee",
+      "aliases": [
+        "espresso",
+        "coffee beans",
+        "coffee grounds",
+        "latte",
+        "cappuccino"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Caffeine can cause hyperactivity, an abnormal heart rhythm, tremors and seizures.",
+      "cat_reason": "Caffeine can cause hyperactivity, an abnormal heart rhythm, tremors and seizures.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cola",
+      "name": "Cola",
+      "aliases": [
+        "coke",
+        "pepsi",
+        "coca-cola"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Contains caffeine, which can cause an abnormal heart rhythm, tremors and seizures.",
+      "cat_reason": "Contains caffeine, which can cause an abnormal heart rhythm, tremors and seizures.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cooked-beef",
+      "name": "Cooked beef",
+      "aliases": [
+        "beef",
+        "steak",
+        "beef mince",
+        "mince"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "SAFE",
+      "dog_reason": "RSPCA says plain cooked meat may be offered occasionally.",
+      "cat_reason": "RSPCA says plain cooked meat may be offered occasionally.",
+      "notes": "Plain, lean, no bones, onion or garlic.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cooked-bones",
+      "name": "Cooked bones",
+      "aliases": [
+        "chicken bones",
+        "cooked chicken bones",
+        "rib bones",
+        "lamb bones",
+        "t-bone"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Cooked bones can splinter and cause potentially fatal internal damage or a blockage.",
+      "cat_reason": "Cooked bones can splinter and cause potentially fatal internal damage or a blockage.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cooked-chicken",
+      "name": "Cooked chicken",
+      "aliases": [
+        "chicken",
+        "boiled chicken",
+        "chicken breast",
+        "steamed chicken",
+        "roast chicken"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "SAFE",
+      "dog_reason": "RSPCA says plain boiled chicken may be offered occasionally.",
+      "cat_reason": "RSPCA says plain boiled or steamed chicken may be offered occasionally.",
+      "notes": "Plain, no bones, skin, onion or garlic.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cooked-fish",
+      "name": "Cooked fish",
+      "aliases": [
+        "fish",
+        "white fish",
+        "barramundi",
+        "cod",
+        "fish fillet"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says fish may be given as an occasional treat.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Plain, boneless, occasionally only.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cooked-lamb",
+      "name": "Cooked lamb",
+      "aliases": [
+        "lamb",
+        "roast lamb"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "SAFE",
+      "dog_reason": "RSPCA says plain cooked lamb may be offered occasionally.",
+      "cat_reason": "RSPCA says plain cooked meat may be offered occasionally.",
+      "notes": "Plain, lean, no bones, onion or garlic.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cooked-pork",
+      "name": "Cooked pork",
+      "aliases": [
+        "pork",
+        "roast pork"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "SAFE",
+      "dog_reason": "RSPCA says plain cooked meat may be offered occasionally.",
+      "cat_reason": "RSPCA says plain cooked meat may be offered occasionally.",
+      "notes": "Plain, lean, no bones, crackling or fat.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cooked-turkey",
+      "name": "Cooked turkey",
+      "aliases": [
+        "turkey",
+        "roast turkey"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "SAFE",
+      "dog_reason": "RSPCA says plain cooked meat may be offered occasionally.",
+      "cat_reason": "RSPCA says plain cooked meat may be offered occasionally.",
+      "notes": "Plain, no bones, skin or stuffing.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "corn-cob",
+      "name": "Corn cob",
+      "aliases": [
+        "corncob",
+        "corn on the cob"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists corncobs as harmful to dogs.",
+      "cat_reason": "RSPCA lists corncobs as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "corn-kernels",
+      "name": "Corn kernels",
+      "aliases": [
+        "corn",
+        "sweetcorn",
+        "sweet corn"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Never the cob.",
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cottage-cheese",
+      "name": "Cottage cheese",
+      "aliases": [
+        "ricotta"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Pets digest lactose poorly, so dairy can cause diarrhoea or stomach upset.",
+      "cat_reason": "Pets digest lactose poorly, so dairy can cause diarrhoea or stomach upset.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "crackers",
+      "name": "Crackers",
+      "aliases": [
+        "cracker",
+        "rice crackers",
+        "water crackers"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Often salty.",
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cranberries",
+      "name": "Cranberries",
+      "aliases": [
+        "cranberry",
+        "dried cranberries"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not named by our sources. RSPCA warns that berries and seeds can cause blockages and some contain toxic compounds.",
+      "cat_reason": "Not named by our sources. RSPCA warns that berries and seeds can cause blockages and some contain toxic compounds.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cream",
+      "name": "Cream",
+      "aliases": [
+        "whipped cream",
+        "sour cream",
+        "thickened cream"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Pets digest lactose poorly, so dairy can cause diarrhoea or stomach upset. It is also very fatty.",
+      "cat_reason": "Pets digest lactose poorly, so dairy can cause diarrhoea or stomach upset. It is also very fatty.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cream-cheese",
+      "name": "Cream cheese",
+      "aliases": [
+        "philadelphia"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Pets digest lactose poorly, so dairy can cause diarrhoea or stomach upset.",
+      "cat_reason": "Pets digest lactose poorly, so dairy can cause diarrhoea or stomach upset.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "cucumber",
+      "name": "Cucumber",
+      "aliases": [
+        "cucumbers"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA suggests frozen cucumber cubes as a treat.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Cut into small pieces.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "currants",
+      "name": "Currants",
+      "aliases": [
+        "currant",
+        "dried currants"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists currants as harmful to dogs.",
+      "cat_reason": "RSPCA lists currants as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "curry",
+      "name": "Curry",
+      "aliases": [
+        "curry sauce",
+        "curry powder"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Spicy, and usually contains onion and garlic.",
+      "cat_reason": "Spicy, and usually contains onion and garlic.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "dark-chocolate",
+      "name": "Dark chocolate",
+      "aliases": [
+        "cooking chocolate"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Contains theobromine and caffeine, which can cause vomiting, an abnormal heart rhythm, seizures and death. Dark chocolate has more of both.",
+      "cat_reason": "Contains theobromine and caffeine, which can cause vomiting, an abnormal heart rhythm, seizures and death. Dark chocolate has more of both.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "dates",
+      "name": "Dates",
+      "aliases": [
+        "date",
+        "medjool dates"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "Never give the stones.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "donut",
+      "name": "Donut",
+      "aliases": [
+        "doughnut",
+        "donuts"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by our sources. Fried and sugary; RSPCA lists fatty foods as harmful.",
+      "cat_reason": "Not covered by our sources. Fried and sugary; RSPCA lists fatty foods as harmful.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "dried-fruit-mix",
+      "name": "Dried fruit mix",
+      "aliases": [
+        "mixed dried fruit",
+        "fruit mix"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Usually contains raisins, sultanas or currants, which can cause kidney damage.",
+      "cat_reason": "Usually contains raisins, sultanas or currants, which RSPCA lists as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "eggplant",
+      "name": "Eggplant",
+      "aliases": [
+        "aubergine"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "eggs",
+      "name": "Eggs",
+      "aliases": [
+        "egg",
+        "boiled egg",
+        "scrambled eggs",
+        "cooked egg"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Cooked egg isn't covered by our sources. ASPCA warns against raw egg.",
+      "cat_reason": "Cooked egg isn't covered by our sources. ASPCA warns against raw egg.",
+      "notes": "Never raw.",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "energy-drink",
+      "name": "Energy drink",
+      "aliases": [
+        "energy drinks",
+        "red bull",
+        "monster"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Caffeine can cause hyperactivity, an abnormal heart rhythm, tremors and seizures.",
+      "cat_reason": "Caffeine can cause hyperactivity, an abnormal heart rhythm, tremors and seizures.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "fat-trimmings",
+      "name": "Fat trimmings",
+      "aliases": [
+        "meat fat",
+        "fat",
+        "lard",
+        "dripping"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists fatty trimmings as harmful; fat may be linked to pancreatitis.",
+      "cat_reason": "RSPCA lists fatty trimmings as harmful; fat may be linked to pancreatitis.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "figs",
+      "name": "Figs",
+      "aliases": [
+        "fig"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "fried-chicken",
+      "name": "Fried chicken",
+      "aliases": [
+        "kfc",
+        "chicken nuggets",
+        "nuggets"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Very fatty. RSPCA lists fatty foods as harmful; fat may be linked to pancreatitis.",
+      "cat_reason": "Very fatty. RSPCA lists fatty foods as harmful; fat may be linked to pancreatitis.",
+      "notes": "Also check for bones.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "fruit-juice",
+      "name": "Fruit juice",
+      "aliases": [
+        "juice",
+        "orange juice",
+        "apple juice"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says sugary foods can cause metabolic disease if fed in excess.",
+      "cat_reason": "RSPCA says sugary foods can cause metabolic disease if fed in excess.",
+      "notes": "Water is best.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "garlic",
+      "name": "Garlic",
+      "aliases": [
+        "garlic clove",
+        "garlic cloves"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Damages red blood cells and can cause anaemia.",
+      "cat_reason": "Damages red blood cells and can cause anaemia. Cats are even more sensitive than dogs.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "garlic-bread",
+      "name": "Garlic bread",
+      "aliases": [],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Contains garlic, which damages red blood cells.",
+      "cat_reason": "Contains garlic, which damages red blood cells.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "garlic-powder",
+      "name": "Garlic powder",
+      "aliases": [
+        "garlic salt",
+        "dried garlic"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Damages red blood cells and can cause anaemia.",
+      "cat_reason": "Damages red blood cells and can cause anaemia. Cats are even more sensitive than dogs.",
+      "notes": "Often in seasoning and baby food.",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "ginger",
+      "name": "Ginger",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "grape-juice",
+      "name": "Grape juice",
+      "aliases": [],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Made from grapes, which can cause kidney damage in dogs.",
+      "cat_reason": "Made from grapes, which RSPCA lists as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "grapefruit",
+      "name": "Grapefruit",
+      "aliases": [
+        "grapefruits"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Citrus can upset the stomach; peel, seeds and leaves can cause irritation.",
+      "cat_reason": "Citrus can upset the stomach; peel, seeds and leaves can cause irritation.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "grapes",
+      "name": "Grapes",
+      "aliases": [
+        "grape",
+        "red grapes",
+        "green grapes"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Can cause kidney damage in dogs.",
+      "cat_reason": "RSPCA lists grapes as harmful to cats.",
+      "notes": "Includes foods that contain them, like fruit cake.",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "gravy",
+      "name": "Gravy",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by our sources. Gravy often contains onion, garlic and a lot of salt.",
+      "cat_reason": "Not covered by our sources. Gravy often contains onion, garlic and a lot of salt.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "green-beans",
+      "name": "Green beans",
+      "aliases": [
+        "green bean",
+        "string beans"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "green-tomato",
+      "name": "Green tomato",
+      "aliases": [
+        "unripe tomato",
+        "green tomatoes"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists green, unripe tomatoes as harmful to dogs.",
+      "cat_reason": "RSPCA lists tomatoes as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "guacamole",
+      "name": "Guacamole",
+      "aliases": [],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Contains avocado and usually onion, both listed as harmful.",
+      "cat_reason": "Contains avocado and usually onion, both listed as harmful.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "ham",
+      "name": "Ham",
+      "aliases": [
+        "deli meat",
+        "luncheon meat",
+        "devon",
+        "sliced ham"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says to avoid cooked manufactured meats: they can contain sulphite preservatives.",
+      "cat_reason": "RSPCA says to avoid cooked manufactured meats: they can contain sulphite preservatives.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "hazelnuts",
+      "name": "Hazelnuts",
+      "aliases": [
+        "hazelnut"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists nuts as harmful to dogs.",
+      "cat_reason": "RSPCA lists nuts as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "honey",
+      "name": "Honey",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says sugary foods can cause metabolic disease if fed in excess.",
+      "cat_reason": "RSPCA says sugary foods can cause metabolic disease if fed in excess.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "honeydew-melon",
+      "name": "Honeydew melon",
+      "aliases": [
+        "honeydew"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "Remove the seeds and rind.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "hot-chips",
+      "name": "Hot chips",
+      "aliases": [
+        "french fries",
+        "fries",
+        "hot chip"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Very fatty. RSPCA lists fatty foods as harmful; fat may be linked to pancreatitis.",
+      "cat_reason": "Very fatty. RSPCA lists fatty foods as harmful; fat may be linked to pancreatitis.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "hot-cross-bun",
+      "name": "Hot cross bun",
+      "aliases": [
+        "hot cross buns"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Contains raisins or sultanas, which can cause kidney damage.",
+      "cat_reason": "Contains raisins or sultanas, which RSPCA lists as harmful to cats.",
+      "notes": "Chocolate versions are also dangerous.",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "hot-dog",
+      "name": "Hot dog",
+      "aliases": [
+        "frankfurt",
+        "frankfurter",
+        "cocktail frankfurts"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says to avoid cooked manufactured meats: they can contain sulphite preservatives.",
+      "cat_reason": "RSPCA says to avoid cooked manufactured meats: they can contain sulphite preservatives.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "hot-sauce",
+      "name": "Hot sauce",
+      "aliases": [
+        "sriracha",
+        "chilli sauce",
+        "tabasco"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists spicy foods among foods harmful to pets.",
+      "cat_reason": "RSPCA lists spicy foods among foods harmful to pets.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "hummus",
+      "name": "Hummus",
+      "aliases": [
+        "houmous"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Contains garlic, which damages red blood cells.",
+      "cat_reason": "Contains garlic, which damages red blood cells.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "ice-cream",
+      "name": "Ice cream",
+      "aliases": [
+        "icecream",
+        "gelato"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Pets digest lactose poorly, so dairy can cause diarrhoea or stomach upset. It is also high in sugar.",
+      "cat_reason": "Pets digest lactose poorly, so dairy can cause diarrhoea or stomach upset. It is also high in sugar.",
+      "notes": "Never chocolate, rum-and-raisin or sugar-free (xylitol).",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "jam",
+      "name": "Jam",
+      "aliases": [
+        "jelly",
+        "marmalade"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says sugary foods can cause metabolic disease if fed in excess. Check the label for xylitol.",
+      "cat_reason": "RSPCA says sugary foods can cause metabolic disease if fed in excess. Check the label for xylitol.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "kale",
+      "name": "Kale",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "ketchup",
+      "name": "Ketchup",
+      "aliases": [
+        "tomato sauce"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by our sources. Often contains onion or garlic powder.",
+      "cat_reason": "Not covered by our sources. Often contains onion or garlic powder.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "kiwi-fruit",
+      "name": "Kiwi fruit",
+      "aliases": [
+        "kiwi",
+        "kiwifruit"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "lactose-free-milk",
+      "name": "Lactose-free milk",
+      "aliases": [
+        "lactose free milk"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "leek",
+      "name": "Leek",
+      "aliases": [
+        "leeks"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Part of the onion (Allium) family, which damages red blood cells.",
+      "cat_reason": "Part of the onion (Allium) family, which damages red blood cells. Cats are more sensitive.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "lemon",
+      "name": "Lemon",
+      "aliases": [
+        "lemons"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Citrus can upset the stomach; peel, seeds and leaves can cause irritation.",
+      "cat_reason": "Citrus can upset the stomach; peel, seeds and leaves can cause irritation.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "lettuce",
+      "name": "Lettuce",
+      "aliases": [
+        "iceberg lettuce",
+        "cos lettuce"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "lime",
+      "name": "Lime",
+      "aliases": [
+        "limes"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Citrus can upset the stomach; peel, seeds and leaves can cause irritation.",
+      "cat_reason": "Citrus can upset the stomach; peel, seeds and leaves can cause irritation.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "liver",
+      "name": "Liver",
+      "aliases": [
+        "chicken liver",
+        "beef liver",
+        "lambs fry"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says liver can cause metabolic disease if fed in excess.",
+      "cat_reason": "RSPCA says liver can cause metabolic disease if fed in excess.",
+      "notes": "Small amounts only.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "lollies",
+      "name": "Lollies",
+      "aliases": [
+        "candy",
+        "sweets",
+        "gummies",
+        "jelly beans",
+        "lolly"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says sugary foods can cause metabolic disease if fed in excess. Check the label for xylitol.",
+      "cat_reason": "RSPCA says sugary foods can cause metabolic disease if fed in excess. Check the label for xylitol.",
+      "notes": "Sugar-free lollies may contain xylitol: dangerous.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "macadamia-nuts",
+      "name": "Macadamia nuts",
+      "aliases": [
+        "macadamia",
+        "macadamias"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Can cause weakness, vomiting, tremors and overheating in dogs.",
+      "cat_reason": "RSPCA lists nuts, including macadamias, as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "mandarin",
+      "name": "Mandarin",
+      "aliases": [
+        "mandarins",
+        "clementine",
+        "tangerine"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Citrus can upset the stomach; peel, seeds and leaves can cause irritation.",
+      "cat_reason": "Citrus can upset the stomach; peel, seeds and leaves can cause irritation.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "mango",
+      "name": "Mango",
+      "aliases": [
+        "mangoes",
+        "mangos"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "RSPCA names mango seeds as harmful. Never give the stone.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "marshmallows",
+      "name": "Marshmallows",
+      "aliases": [
+        "marshmallow"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says sugary foods can cause metabolic disease if fed in excess. Check the label for xylitol.",
+      "cat_reason": "RSPCA says sugary foods can cause metabolic disease if fed in excess. Check the label for xylitol.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "mayonnaise",
+      "name": "Mayonnaise",
+      "aliases": [
+        "mayo",
+        "aioli"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by our sources. Very fatty, and aioli contains garlic.",
+      "cat_reason": "Not covered by our sources. Very fatty, and aioli contains garlic.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "milk",
+      "name": "Milk",
+      "aliases": [
+        "cow's milk",
+        "full cream milk",
+        "skim milk"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Dogs digest lactose poorly; RSPCA says not to give milk as it can upset the stomach.",
+      "cat_reason": "Cats digest lactose poorly; RSPCA says not to give milk as it can upset the stomach.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "mixed-nuts",
+      "name": "Mixed nuts",
+      "aliases": [
+        "nuts",
+        "roasted nuts"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "High in fat; can cause vomiting, diarrhoea and possibly pancreatitis. RSPCA lists nuts as harmful to dogs.",
+      "cat_reason": "High in fat; can cause vomiting, diarrhoea and possibly pancreatitis. RSPCA lists nuts as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "mouldy-food",
+      "name": "Mouldy food",
+      "aliases": [
+        "moldy food",
+        "spoiled food",
+        "compost"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists mouldy or spoiled food and compost as harmful to dogs.",
+      "cat_reason": "RSPCA lists mouldy or spoiled food and compost as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "mushrooms",
+      "name": "Mushrooms",
+      "aliases": [
+        "mushroom",
+        "button mushrooms"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists mushrooms as harmful to dogs.",
+      "cat_reason": "RSPCA lists mushrooms as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "nectarine",
+      "name": "Nectarine",
+      "aliases": [
+        "nectarines"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "Never give the stone.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "nutmeg",
+      "name": "Nutmeg",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "oats",
+      "name": "Oats",
+      "aliases": [
+        "oatmeal",
+        "porridge",
+        "rolled oats"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Plain, cooked in water.",
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "olives",
+      "name": "Olives",
+      "aliases": [
+        "olive"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "Never give the pits. Olives are often salty.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "onion",
+      "name": "Onion",
+      "aliases": [
+        "onions",
+        "red onion",
+        "brown onion",
+        "white onion",
+        "fried onion"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Damages red blood cells and can cause anaemia.",
+      "cat_reason": "Damages red blood cells and can cause anaemia. Cats are even more sensitive than dogs.",
+      "notes": "Cooked, raw and powdered onion are all harmful, including in sauces and gravy.",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "onion-powder",
+      "name": "Onion powder",
+      "aliases": [
+        "dried onion",
+        "onion flakes"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Damages red blood cells and can cause anaemia.",
+      "cat_reason": "Damages red blood cells and can cause anaemia. Cats are even more sensitive than dogs.",
+      "notes": "Often in stock, gravy, seasoning and baby food.",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "orange",
+      "name": "Orange",
+      "aliases": [
+        "oranges"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Citrus can upset the stomach; peel, seeds and leaves can cause irritation.",
+      "cat_reason": "Citrus can upset the stomach; peel, seeds and leaves can cause irritation.",
+      "notes": "A small piece of fruit is unlikely to cause more than a minor upset.",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "papaya",
+      "name": "Papaya",
+      "aliases": [
+        "pawpaw"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "Remove the seeds.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "pasta",
+      "name": "Pasta",
+      "aliases": [
+        "spaghetti",
+        "noodles",
+        "cooked pasta"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says a small amount of plain cooked pasta may be offered.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Plain, no sauce.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "peach",
+      "name": "Peach",
+      "aliases": [
+        "peaches"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "Never give the stone.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "peanut-butter",
+      "name": "Peanut butter",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by our sources. Many brands contain xylitol, which ASPCA lists as toxic.",
+      "cat_reason": "Not covered by our sources. Many brands contain xylitol, which ASPCA lists as toxic.",
+      "notes": "Only plain, no xylitol.",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "peanuts",
+      "name": "Peanuts",
+      "aliases": [
+        "peanut"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Peanuts aren't named by our sources, but RSPCA lists nuts as harmful.",
+      "cat_reason": "Peanuts aren't named by our sources, but RSPCA lists nuts as harmful.",
+      "notes": "Never salted or flavoured.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "pear",
+      "name": "Pear",
+      "aliases": [
+        "pears"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "Remove the core and seeds.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "peas",
+      "name": "Peas",
+      "aliases": [
+        "pea",
+        "green peas"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "pecans",
+      "name": "Pecans",
+      "aliases": [
+        "pecan"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "High in fat; can cause vomiting, diarrhoea and possibly pancreatitis. RSPCA lists nuts as harmful to dogs.",
+      "cat_reason": "High in fat; can cause vomiting, diarrhoea and possibly pancreatitis. RSPCA lists nuts as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "pet-mince",
+      "name": "Pet mince",
+      "aliases": [
+        "pet meat",
+        "pet roll",
+        "pet rolls"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says to avoid pet meat and pet mince: they can contain sulphite preservatives.",
+      "cat_reason": "RSPCA says to avoid pet meat and pet mince: they can contain sulphite preservatives.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "pigs-ear",
+      "name": "Pig's ear",
+      "aliases": [
+        "pigs ear",
+        "pig's ears",
+        "pig ear"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA links some pig's ears and pork products to illness, mostly in small dogs.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I know before feeding dog treats?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/dogs/caring-for-my-dog/what-should-i-know-before-feeding-dog-treats"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "pine-nuts",
+      "name": "Pine nuts",
+      "aliases": [
+        "pine nut"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists nuts as harmful to dogs.",
+      "cat_reason": "RSPCA lists nuts as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "pineapple",
+      "name": "Pineapple",
+      "aliases": [
+        "pineapples"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "pistachios",
+      "name": "Pistachios",
+      "aliases": [
+        "pistachio"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists nuts as harmful to dogs.",
+      "cat_reason": "RSPCA lists nuts as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "pizza",
+      "name": "Pizza",
+      "aliases": [],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Usually contains onion and garlic, and is fatty and salty.",
+      "cat_reason": "Usually contains onion and garlic, and is fatty and salty.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "plum",
+      "name": "Plum",
+      "aliases": [
+        "plums"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "Never give the stone.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "pomegranate",
+      "name": "Pomegranate",
+      "aliases": [
+        "pomegranates"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "popcorn",
+      "name": "Popcorn",
+      "aliases": [
+        "plain popcorn"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Plain only, no butter or salt.",
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "potato",
+      "name": "Potato",
+      "aliases": [
+        "potatoes",
+        "boiled potato",
+        "mashed potato"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Cooked and plain, no butter or salt.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "potato-chips",
+      "name": "Potato chips",
+      "aliases": [
+        "chips",
+        "crisps",
+        "salt and vinegar chips"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Very salty. ASPCA and RSPCA list salt as harmful; it can cause vomiting, tremors and seizures.",
+      "cat_reason": "Very salty. ASPCA and RSPCA list salt as harmful; it can cause vomiting, tremors and seizures.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "prawns",
+      "name": "Prawns",
+      "aliases": [
+        "prawn",
+        "shrimp"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "pretzels",
+      "name": "Pretzels",
+      "aliases": [
+        "pretzel"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Very salty. ASPCA and RSPCA list salt as harmful; it can cause vomiting, tremors and seizures.",
+      "cat_reason": "Very salty. ASPCA and RSPCA list salt as harmful; it can cause vomiting, tremors and seizures.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "prunes",
+      "name": "Prunes",
+      "aliases": [
+        "prune",
+        "dried plums"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "pumpkin",
+      "name": "Pumpkin",
+      "aliases": [
+        "pumpkin puree",
+        "butternut pumpkin"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA suggests a small amount of cooked pumpkin or pumpkin purée as a treat.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Cooked and plain. Cut into small pieces.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "raisin-toast",
+      "name": "Raisin toast",
+      "aliases": [
+        "fruit bread",
+        "raisin bread",
+        "fruit loaf"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Contains raisins or sultanas, which can cause kidney damage.",
+      "cat_reason": "Contains raisins or sultanas, which RSPCA lists as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "raisins",
+      "name": "Raisins",
+      "aliases": [
+        "raisin"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Can cause kidney damage in dogs.",
+      "cat_reason": "RSPCA lists raisins as harmful to cats.",
+      "notes": "Check baked goods, cereals and trail mix.",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "raspberries",
+      "name": "Raspberries",
+      "aliases": [
+        "raspberry"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not named by our sources. RSPCA warns that berries and seeds can cause blockages and some contain toxic compounds.",
+      "cat_reason": "Not named by our sources. RSPCA warns that berries and seeds can cause blockages and some contain toxic compounds.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "raw-bones",
+      "name": "Raw bones",
+      "aliases": [
+        "raw bone",
+        "marrow bone",
+        "raw chicken neck"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "ASPCA says bones can injure or block the gut. RSPCA allows raw, human-grade bones, supervised, but lists small pieces as harmful.",
+      "cat_reason": "ASPCA says bones can injure or block the gut. RSPCA does not recommend bones, but allows raw human-grade ones.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "raw-chicken",
+      "name": "Raw chicken",
+      "aliases": [
+        "uncooked chicken"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Can carry bacteria like Salmonella and E. coli; RSPCA does not recommend raw meat.",
+      "cat_reason": "Can carry bacteria like Salmonella and E. coli; RSPCA does not recommend raw meat.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "raw-egg",
+      "name": "Raw egg",
+      "aliases": [
+        "raw eggs",
+        "uncooked egg"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Can carry Salmonella, and an enzyme in raw egg can affect vitamin absorption.",
+      "cat_reason": "Can carry Salmonella, and an enzyme in raw egg can affect vitamin absorption.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "raw-fish",
+      "name": "Raw fish",
+      "aliases": [
+        "sashimi",
+        "raw salmon"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says raw fish can cause metabolic disease if fed in excess.",
+      "cat_reason": "RSPCA says raw fish can cause metabolic disease if fed in excess.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "raw-meat",
+      "name": "Raw meat",
+      "aliases": [
+        "raw beef",
+        "raw mince",
+        "raw steak",
+        "raw lamb"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Can carry bacteria like Salmonella and E. coli; RSPCA does not recommend raw meat.",
+      "cat_reason": "Can carry bacteria like Salmonella and E. coli; RSPCA does not recommend raw meat.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "rhubarb",
+      "name": "Rhubarb",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "rice",
+      "name": "Rice",
+      "aliases": [
+        "white rice",
+        "brown rice",
+        "boiled rice",
+        "cooked rice"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says a small amount of plain cooked rice may be offered.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Plain and cooked.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "rockmelon",
+      "name": "Rockmelon",
+      "aliases": [
+        "cantaloupe",
+        "melon"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "Remove the seeds and rind.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "salami",
+      "name": "Salami",
+      "aliases": [
+        "pepperoni",
+        "chorizo"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says to avoid cooked manufactured meats: they can contain sulphite preservatives.",
+      "cat_reason": "RSPCA says to avoid cooked manufactured meats: they can contain sulphite preservatives.",
+      "notes": "Often spicy and garlicky too.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "salmon",
+      "name": "Salmon",
+      "aliases": [
+        "tinned salmon",
+        "canned salmon",
+        "cooked salmon"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "SAFE",
+      "dog_reason": "RSPCA says tinned salmon in spring water is fine as an occasional treat.",
+      "cat_reason": "RSPCA says tinned salmon in spring water is fine as an occasional treat.",
+      "notes": "Occasionally only. Remove any bones.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "salsa",
+      "name": "Salsa",
+      "aliases": [],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Usually contains onion and garlic.",
+      "cat_reason": "Usually contains onion, garlic and tomato.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "salt",
+      "name": "Salt",
+      "aliases": [
+        "table salt",
+        "sea salt"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Too much salt can cause vomiting, tremors, seizures and death.",
+      "cat_reason": "Too much salt can cause vomiting, tremors, seizures and death.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "sardines",
+      "name": "Sardines",
+      "aliases": [
+        "sardine",
+        "tinned sardines"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "SAFE",
+      "dog_reason": "RSPCA says tinned sardines in spring water is fine as an occasional treat.",
+      "cat_reason": "RSPCA says tinned sardines in spring water is fine as an occasional treat.",
+      "notes": "Occasionally only. In spring water, not oil or brine.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "sausages",
+      "name": "Sausages",
+      "aliases": [
+        "sausage",
+        "sausage meat",
+        "snag",
+        "snags"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says to avoid sausages: they can contain sulphite preservatives.",
+      "cat_reason": "RSPCA says to avoid sausages: they can contain sulphite preservatives.",
+      "notes": "Often fatty and seasoned with onion or garlic.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "shallot",
+      "name": "Shallot",
+      "aliases": [
+        "shallots"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Part of the onion (Allium) family, which damages red blood cells.",
+      "cat_reason": "Part of the onion (Allium) family, which damages red blood cells. Cats are more sensitive.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "soy-sauce",
+      "name": "Soy sauce",
+      "aliases": [
+        "tamari"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Very salty. ASPCA and RSPCA list salt as harmful; it can cause vomiting, tremors and seizures.",
+      "cat_reason": "Very salty. ASPCA and RSPCA list salt as harmful; it can cause vomiting, tremors and seizures.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "spinach",
+      "name": "Spinach",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "spirits",
+      "name": "Spirits",
+      "aliases": [
+        "vodka",
+        "whisky",
+        "whiskey",
+        "rum",
+        "gin",
+        "alcohol",
+        "liquor"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Alcohol can cause vomiting, breathing problems, tremors, coma and death.",
+      "cat_reason": "Alcohol can cause vomiting, breathing problems, tremors, coma and death.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "spring-onion",
+      "name": "Spring onion",
+      "aliases": [
+        "spring onions",
+        "scallion",
+        "scallions",
+        "green onion",
+        "green onions"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Damages red blood cells and can cause anaemia.",
+      "cat_reason": "Damages red blood cells and can cause anaemia. Cats are even more sensitive than dogs.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "stock-cube",
+      "name": "Stock cube",
+      "aliases": [
+        "stock",
+        "bouillon",
+        "gravy powder"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Very salty and usually contains onion or garlic.",
+      "cat_reason": "Very salty and usually contains onion or garlic.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "strawberries",
+      "name": "Strawberries",
+      "aliases": [
+        "strawberry"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not named by our sources. RSPCA warns that berries and seeds can cause blockages and some contain toxic compounds.",
+      "cat_reason": "Not named by our sources. RSPCA warns that berries and seeds can cause blockages and some contain toxic compounds.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "sugar",
+      "name": "Sugar",
+      "aliases": [
+        "white sugar",
+        "brown sugar"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says sugary foods can cause metabolic disease if fed in excess.",
+      "cat_reason": "RSPCA says sugary foods can cause metabolic disease if fed in excess.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "sultanas",
+      "name": "Sultanas",
+      "aliases": [
+        "sultana",
+        "golden raisins"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA lists sultanas as harmful to dogs; grapes and raisins can cause kidney damage.",
+      "cat_reason": "RSPCA lists sultanas as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "sunflower-seeds",
+      "name": "Sunflower seeds",
+      "aliases": [
+        "sunflower seed"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "sweet-potato",
+      "name": "Sweet potato",
+      "aliases": [
+        "sweet potatoes",
+        "kumara"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": "Cooked and plain.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "tea",
+      "name": "Tea",
+      "aliases": [
+        "black tea",
+        "green tea",
+        "tea bags"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Tea contains caffeine, which can cause an abnormal heart rhythm, tremors and seizures.",
+      "cat_reason": "Tea contains caffeine, which can cause an abnormal heart rhythm, tremors and seizures.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "tofu",
+      "name": "Tofu",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "tomato",
+      "name": "Tomato",
+      "aliases": [
+        "tomatoes",
+        "cherry tomatoes",
+        "ripe tomato"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "RSPCA's feeding guide lists only green, unripe tomatoes as harmful, but its household guide says tomatoes should never be fed.",
+      "cat_reason": "RSPCA lists tomatoes as harmful to cats.",
+      "notes": "The leaves and stems are also listed as harmful.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "trail-mix",
+      "name": "Trail mix",
+      "aliases": [
+        "scroggin",
+        "student mix"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Usually contains nuts and raisins, which are harmful to dogs.",
+      "cat_reason": "Usually contains nuts and raisins, which RSPCA lists as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "tuna",
+      "name": "Tuna",
+      "aliases": [
+        "tinned tuna",
+        "canned tuna",
+        "tuna in spring water"
+      ],
+      "dog_verdict": "SAFE",
+      "cat_verdict": "SAFE",
+      "dog_reason": "RSPCA says tinned tuna in spring water is fine as an occasional treat.",
+      "cat_reason": "RSPCA says tinned tuna in spring water is fine as an occasional treat.",
+      "notes": "Occasionally only. In spring water, not oil or brine.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "tuna-in-oil",
+      "name": "Tuna in oil",
+      "aliases": [
+        "tuna in brine",
+        "fish in oil",
+        "sardines in oil"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA says to choose fish canned in spring water rather than oil or brine.",
+      "cat_reason": "RSPCA suggests fish canned in spring water only.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "turmeric",
+      "name": "Turmeric",
+      "aliases": [],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "walnuts",
+      "name": "Walnuts",
+      "aliases": [
+        "walnut"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "High in fat; can cause vomiting, diarrhoea and possibly pancreatitis. RSPCA lists nuts as harmful to dogs.",
+      "cat_reason": "High in fat; can cause vomiting, diarrhoea and possibly pancreatitis. RSPCA lists nuts as harmful to cats.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "watermelon",
+      "name": "Watermelon",
+      "aliases": [
+        "watermelons"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "cat_reason": "The flesh isn't covered by our sources, but RSPCA lists fruit stones and seeds as harmful.",
+      "notes": "Remove the seeds and rind.",
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "white-chocolate",
+      "name": "White chocolate",
+      "aliases": [],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Contains theobromine and caffeine, which can cause vomiting, an abnormal heart rhythm, seizures and death. White chocolate has the least, but is still on the list.",
+      "cat_reason": "Contains theobromine and caffeine, which can cause vomiting, an abnormal heart rhythm, seizures and death. White chocolate has the least, but is still on the list.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "wine",
+      "name": "Wine",
+      "aliases": [
+        "red wine",
+        "white wine",
+        "champagne"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Alcohol can cause vomiting, breathing problems, tremors, coma and death.",
+      "cat_reason": "Alcohol can cause vomiting, breathing problems, tremors, coma and death.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my cat?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "xylitol",
+      "name": "Xylitol",
+      "aliases": [
+        "birch sugar",
+        "sweetener 967"
+      ],
+      "dog_verdict": "DANGEROUS",
+      "cat_verdict": "DANGEROUS",
+      "dog_reason": "Causes a sudden drop in blood sugar and can cause liver failure in dogs.",
+      "cat_reason": "Can cause low blood sugar and liver damage.",
+      "notes": "Found in sugar-free gum, lollies, baked goods, toothpaste and some peanut butters.",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        },
+        {
+          "name": "RSPCA Australia Knowledgebase - What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "yoghurt",
+      "name": "Yoghurt",
+      "aliases": [
+        "yogurt",
+        "greek yoghurt",
+        "greek yogurt"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "Pets digest lactose poorly, so dairy can cause diarrhoea or stomach upset.",
+      "cat_reason": "Pets digest lactose poorly, so dairy can cause diarrhoea or stomach upset.",
+      "notes": "Only plain, no xylitol, chocolate or fruit.",
+      "sources": [
+        {
+          "name": "ASPCA - People Foods to Avoid Feeding Your Pets",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "slug": "zucchini",
+      "name": "Zucchini",
+      "aliases": [
+        "courgette"
+      ],
+      "dog_verdict": "CAREFUL",
+      "cat_verdict": "CAREFUL",
+      "dog_reason": "RSPCA allows small amounts of cooked vegetables like pumpkin or carrot, but doesn't name this one.",
+      "cat_reason": "Not covered by the ASPCA or RSPCA guidance we use. Ask your vet before sharing.",
+      "notes": null,
+      "sources": [
+        {
+          "name": "RSPCA Australia Knowledgebase - What should I feed my dog?",
+          "url": "https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-dog/"
+        }
+      ],
+      "last_reviewed": "2026-12-12"
+    }
+  ]
+}

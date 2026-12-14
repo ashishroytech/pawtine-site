@@ -1,0 +1,145 @@
+---
+/*
+ * Christmas plate checker. Data: src/lib/christmas.ts (verdicts only from reviewed
+ * foods.json entries). Interactivity and the share card: src/scripts/christmas.ts.
+ * Runs entirely in the browser; no cookies, no tracking, nothing stored.
+ */
+import Base from '../layouts/Base.astro';
+import ScannerCta from '../components/ScannerCta.astro';
+import { SITE_URL } from '../consts';
+import { BASE_SOURCES, HELPLINE, XMAS, christmasFaq } from '../lib/christmas';
+import { V } from '../lib/home-data';
+
+const title = 'Christmas plate checker: is your Christmas food safe for your dog or cat?';
+const seoTitle = 'Christmas Food Safety for Dogs and Cats | Pawtine';
+const description = 'Tap what’s on your Christmas table and see which foods are safe, risky or dangerous for your dog or cat. Free plate checker, plus a card to share.';
+const faq = christmasFaq();
+const pageUrl = new URL('/christmas-pet-safety/', SITE_URL).href;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: pageUrl,
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+
+const clientData = {
+  foods: XMAS,
+  v: V,
+  helpline: HELPLINE,
+};
+const icon = (d: string, size = 30) =>
+  `<svg viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+---
+<Base title={seoTitle} description={description} ogImage="/images/og-christmas.jpg" ogImageAlt="Christmas plate checker: is your Christmas food safe for your pet?" jsonLd={jsonLd} breadcrumb={[{ name: 'Christmas plate checker', path: '/christmas-pet-safety/' }]}>
+  <script type="application/json" id="xmas-data" set:html={JSON.stringify(clientData)} />
+  <div class="page xmas">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span>Christmas plate checker</span></nav>
+
+    <header class="xmas-hero">
+      <span class="xmas-eyebrow"><span aria-hidden="true">✦</span> CHRISTMAS PLATE CHECKER</span>
+      <h1>{title.split(':')[0]}: <em>{title.split(':')[1].trim()}</em></h1>
+      <p>Tap what’s on your table. We’ll show what can go on your pet’s plate, what needs care, and what to keep well out of reach.</p>
+    </header>
+
+    <section class="xmas-builder" aria-labelledby="build-title">
+      <h2 id="build-title" class="sr-only">Build your pet’s plate</h2>
+      <div class="xmas-controls">
+        <div class="xmas-species" role="group" aria-label="Your pet">
+          <button type="button" data-species="dog" aria-pressed="true">{/* dog */}<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 5 13l3 3M23 7l4 6-3 3M9 7c2-1.5 4.5-2 7-2s5 .5 7 2v11a7 7 0 0 1-14 0zM13 15h.01M19 15h.01M14.5 20.5c1 .8 2 .8 3 0" /></svg>Dog</button>
+          <button type="button" data-species="cat" aria-pressed="false"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l3 6M25 5l-3 6M7 5c0 0-1.5 7-1.5 11a10.5 10.5 0 0 0 21 0C26.5 12 25 5 25 5M12.5 16h.01M19.5 16h.01M14.5 20.5h3M4 20l5 1M28 20l-5 1" /></svg>Cat</button>
+        </div>
+        <label class="xmas-name">
+          <span>Pet’s name <span class="muted">(optional)</span></span>
+          <input id="pet-name" type="text" maxlength="20" autocomplete="off" placeholder="Milo" />
+        </label>
+      </div>
+
+      <div class="xmas-grid-head">
+        <h3 id="table-title">What’s on your table?</h3>
+        <div class="xmas-bulk"><button type="button" data-bulk="all">Select all</button><button type="button" data-bulk="none">Clear</button></div>
+      </div>
+      <div class="xmas-grid" role="group" aria-labelledby="table-title">
+        {XMAS.map((x) => (
+          <button type="button" class="xmas-food" data-food={x.key} aria-pressed="false">
+            <span class="xmas-food-icon" set:html={icon(x.icon)} />
+            <span class="xmas-food-label">{x.label}</span>
+            <span class="xmas-food-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <section class="xmas-result" aria-labelledby="plate-title">
+      <div class="xmas-plate-wrap">
+        <div class="xmas-plate" aria-hidden="true"><div class="xmas-plate-inner" id="plate-icons"></div></div>
+        <div class="xmas-summary" aria-live="polite">
+          <h2 id="plate-title">Your pet’s plate</h2>
+          <p id="plate-summary" class="xmas-summary-line">Tap the foods on your table to fill the plate.</p>
+          <p id="plate-sub" class="muted"></p>
+        </div>
+      </div>
+
+      <div id="danger-box" class="xmas-danger" role="alert" hidden>
+        <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 3l10 18H2z" fill="#B42318" /><path d="M12 10v5M12 18h.01" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" /></svg>
+        <div>
+          <p class="xmas-danger-title">If your pet already ate something dangerous, call your vet or the {HELPLINE.name} ({HELPLINE.display}).</p>
+          <p>Do this even if they seem fine. Tell them what was eaten, roughly how much, and when.</p>
+          <div class="xmas-danger-actions">
+            <a href={`tel:${HELPLINE.tel}`} class="xmas-call">Call {HELPLINE.display}</a>
+            <span class="muted">Australia. Elsewhere, call your vet or nearest emergency vet.</span>
+          </div>
+        </div>
+      </div>
+
+      <ul id="plate-list" class="xmas-list" aria-label="Results for each food"></ul>
+
+      <div class="xmas-sources">
+        <h3>Sources</h3>
+        <p>Verdicts come from Pawtine’s reviewed food list, based on guidance from:</p>
+        <ul id="source-list">
+          {BASE_SOURCES.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}
+        </ul>
+        <p class="muted">Only foods we’ve reviewed are listed. If something on your table isn’t here, ask your vet before sharing it.</p>
+      </div>
+    </section>
+
+    <section class="xmas-card" aria-labelledby="card-title">
+      <div class="xmas-card-text">
+        <h2 id="card-title">Download our pet-safe <em>Christmas card</em></h2>
+        <p>A card of your pet’s plate to stick on the fridge or send to whoever is hosting. It’s made on your device; nothing is uploaded.</p>
+        <div class="xmas-card-actions">
+          <button type="button" id="card-share" class="btn-pill">Share card</button>
+          <button type="button" id="card-download" class="btn-pill ghost">Download PNG</button>
+        </div>
+        <p id="card-status" class="muted" role="status"></p>
+      </div>
+      <figure class="xmas-card-preview">
+        <img id="card-preview" alt="Preview of your pet-safe Christmas card" width="1080" height="1350" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" />
+      </figure>
+    </section>
+
+    <section class="xmas-faq" aria-labelledby="xfaq-title">
+      <h2 id="xfaq-title">Christmas food questions</h2>
+      <div class="faq-list">
+        {faq.map(([q, a], i) => (
+          <details class="faq-item" open={i === 0}>
+            <summary><span>{q}</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <ScannerCta campaign="christmas" title="Check any food in seconds with Pawtine’s AI scanner." text="Snap a photo of anything on the table and get a verdict for your dog or cat." />
+
+    <p class="disclaimer">General guidance, not veterinary advice. If you’re worried, call your vet.</p>
+  </div>
+</Base>
+
+<script>
+  import { initChristmas } from '../scripts/christmas';
+  initChristmas();
+</script>

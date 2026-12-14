@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import AppStoreButton from '../components/AppStoreButton.astro';
+import { CONTACT_URL, SITE_NAME, SITE_URL } from '../consts';
+
+const description = 'Pawtine is made by a solo maker in Brisbane. How the food list is checked against ASPCA and RSPCA Australia guidance, and how to get in touch.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    url: new URL('/about/', SITE_URL).href,
+    name: `About ${SITE_NAME}`,
+    description,
+    about: { '@id': new URL('/#org', SITE_URL).href },
+  },
+];
+---
+<Base title="About Pawtine: who makes it and how foods are checked" description={description} jsonLd={jsonLd} breadcrumb={[{ name: 'About', path: '/about/' }]}>
+  <article class="page narrow prose about">
+    <span class="eyebrow">About</span>
+    <h1>Made in Brisbane, <em>for Milo.</em></h1>
+    <p class="lead">Pawtine is made by one person in Brisbane, Australia. It started with a very opinionated cavoodle called Milo and a fridge covered in sticky notes about walks, meds, vet visits and treats.</p>
+
+    <h2>Who makes Pawtine</h2>
+    <p>Pawtine is a one-person studio: the same person designs the app, writes the code, checks the food list and answers support messages. There’s no big company behind it, which means feedback really does get read.</p>
+
+    <h2>How the food list is checked</h2>
+    <p>Every food verdict on this site and in the app comes from one reviewed list. Each entry is checked against published guidance from:</p>
+    <ul>
+      <li><a href="https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets" rel="noopener">ASPCA Animal Poison Control: People Foods to Avoid Feeding Your Pets</a></li>
+      <li><a href="https://kb.rspca.org.au/" rel="noopener">RSPCA Australia Knowledgebase</a></li>
+    </ul>
+    <p>Each food gets one of three verdicts, separately for dogs and cats:</p>
+    <ul>
+      <li><span class="verdict verdict-SAFE">SAFE</span> fine in sensible amounts, prepared plainly.</li>
+      <li><span class="verdict verdict-CAREFUL">CAREFUL</span> OK only in some forms or amounts; the page says when.</li>
+      <li><span class="verdict verdict-DANGEROUS">DANGEROUS</span> keep it away from your pet.</li>
+    </ul>
+    <p>Every food page lists its sources and the date it was last reviewed. If a food hasn’t been reviewed yet, we say so rather than guess. Pawtine gives general guidance, not veterinary advice: if your pet has eaten something worrying, call your vet or an emergency vet.</p>
+
+    <h2>Contact</h2>
+    <p>See the <a href={CONTACT_URL}>Support page</a> for help and how to reach us. Spotted a food that looks wrong? Please tell us, with a link to your source.</p>
+
+    <div class="about-cta">
+      <AppStoreButton campaign="about" />
+    </div>
+  </article>
+</Base>

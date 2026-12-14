@@ -1,0 +1,7 @@
+---
+// "Coming soon" badge for AI scanner sections. Renders nothing once aiScannerLive is true.
+import { aiScannerLive } from '../consts';
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+{!aiScannerLive && <span class:list={['soon', cls]}>Coming soon</span>}

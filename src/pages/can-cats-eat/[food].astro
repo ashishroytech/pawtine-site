@@ -1,0 +1,11 @@
+---
+import FoodPage from '../../components/FoodPage.astro';
+import { allFoods, type Food } from '../../lib/foods';
+
+export function getStaticPaths() {
+  return allFoods.map((food) => ({ params: { food: food.slug }, props: { food } }));
+}
+
+const { food } = Astro.props as { food: Food };
+---
+<FoodPage food={food} species="cat" />

@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import ScannerCta from './ScannerCta.astro';
+import { ateItAdvice, inSentence, foodUrl, formatReviewed, relatedFoods, speciesLabel, verdictSentence, type Food, type Species } from '../lib/foods';
+import { SITE_URL } from '../consts';
+
+interface Props {
+  food: Food;
+  species: Species;
+}
+const { food, species } = Astro.props;
+const other: Species = species === 'dog' ? 'cat' : 'dog';
+const label = speciesLabel[species];
+const Plural = label.plural[0].toUpperCase() + label.plural.slice(1);
+const verdict = food.verdict[species];
+const reason = food.reason[species];
+// The page's first sentence is the direct answer ("No, grapes are dangerous for dogs.").
+const first = verdictSentence(food, species);
+const ateIt = ateItAdvice(food, species);
+const lower = inSentence(food.name);
+const question = `Can ${label.plural} eat ${lower}?`;
+const verdictWord = { SAFE: 'Safe', CAREFUL: 'Careful', DANGEROUS: 'Dangerous' }[verdict];
+const related = relatedFoods(food, species);
+
+const clip = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
+const fullTitle = `Can ${Plural} Eat ${food.name}? ${verdictWord} | Pawtine`;
+const title = fullTitle.length <= 60 ? fullTitle : clip(`Can ${Plural} Eat ${food.name}? ${verdictWord}`, 60);
+const description = clip(`${first} ${reason}`, 155);
+const pageUrl = new URL(foodUrl(food, species), SITE_URL).href;
+
+const faq = [
+  { q: question, a: `${first} ${reason}` },
+  ...(food.notes ? [{ q: `When is ${lower} OK for ${label.plural}?`, a: food.notes }] : []),
+  { q: `What should I do if my ${label.singular} already ate ${lower}?`, a: ateIt },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: pageUrl,
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    url: pageUrl,
+    name: question,
+    description,
+    publisher: { '@id': new URL('/#org', SITE_URL).href },
+    ...(food.lastReviewed ? { lastReviewed: food.lastReviewed, dateModified: food.lastReviewed } : {}),
+    citation: food.sources.filter((s) => s.url).map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })),
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  ogType="article"
+  jsonLd={jsonLd}
+  noindex={food.sample}
+  breadcrumb={[{ name: 'Can my pet eat…?', path: '/can-my-pet-eat/' }, { name: question, path: foodUrl(food, species) }]}
+>
+  <article class="page narrow">
+    <p class="crumbs"><a href="/can-my-pet-eat/">Can my pet eat…?</a> › {Plural}</p>
+    {food.sample && <p class="notice">Sample entry for layout only. Not reviewed. Not published in production.</p>}
+    <h1>{question}</h1>
+
+    <div class="answer-card">
+      <p class="answer">{first} <span class="answer-reason">{reason}</span></p>
+      <div class="answer-verdict">
+        <span class={`verdict verdict-${verdict}`}>{verdict}</span>
+        <div class={`meter v-${verdict}`} aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+      {food.notes && (
+        <>
+          <h2 style="margin: 20px 0 6px; font-size: 22px;">Only if</h2>
+          <p style="margin: 0; color: #5A4540;">{food.notes}</p>
+        </>
+      )}
+    </div>
+
+    <h2>My {label.singular} already ate {lower}</h2>
+    <div class={verdict === 'DANGEROUS' ? 'callout danger' : 'callout'}>
+      <p>{ateIt}</p>
+    </div>
+
+    <h2>Sources</h2>
+    {food.sources.length > 0 ? (
+      <ul>
+        {food.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener">{s.name}</a> : s.name}</li>)}
+      </ul>
+    ) : (
+      <p>This food isn’t covered by the ASPCA or RSPCA Australia guidance we use, so there’s no source to cite. That’s why it isn’t marked safe: ask your vet before sharing it.</p>
+    )}
+    {food.lastReviewed && <p class="muted reviewed">Last reviewed: <time datetime={food.lastReviewed}>{formatReviewed(food.lastReviewed)}</time></p>}
+
+    {related.length > 0 && (
+      <>
+        <h2>Related foods</h2>
+        <ul class="related">
+          {related.map((r) => (
+            <li><a href={foodUrl(r, species)}>Can {label.plural} eat {inSentence(r.name)}?</a> <span class={`verdict verdict-${r.verdict[species]}`}>{r.verdict[species]}</span></li>
+          ))}
+          <li><a href={foodUrl(food, other)}>Can {speciesLabel[other].plural} eat {lower}?</a> <span class={`verdict verdict-${food.verdict[other]}`}>{food.verdict[other]}</span></li>
+        </ul>
+      </>
+    )}
+    <p class="xmas-link"><a href="/christmas-pet-safety/">Planning Christmas lunch? Check the whole plate with our Christmas plate checker</a></p>
+
+    <ScannerCta campaign={`food-${species}`} />
+
+    {food.aliases.length > 0 && <p class="muted" style="margin-top: 24px;">Also known as: {food.aliases.join(', ')}.</p>}
+    <p class="disclaimer">General guidance, not veterinary advice. Every pet is different: if in doubt, ask your vet.</p>
+  </article>
+</Base>

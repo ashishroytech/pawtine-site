@@ -1,0 +1,120 @@
+---
+import '../styles/global.css';
+import AppStoreButton from '../components/AppStoreButton.astro';
+import { APP_STORE_ID, APP_STORE_URL, DEFAULT_OG_IMAGE, LEGAL, SITE_NAME, SITE_URL, SOCIAL_PROFILES } from '../consts';
+
+interface Props {
+  title: string;
+  description: string;
+  /** 'website' or 'article' */
+  ogType?: string;
+  ogImage?: string | null;
+  noindex?: boolean;
+  /** Structured data objects, rendered as JSON-LD. */
+  jsonLd?: Record<string, unknown>[];
+  /** Breadcrumb trail after Home, e.g. [{ name: 'About', path: '/about/' }]. Adds BreadcrumbList JSON-LD. */
+  breadcrumb?: { name: string; path: string }[];
+  /** Alt text for the share image. */
+  ogImageAlt?: string;
+}
+
+const {
+  title,
+  description,
+  ogType = 'website',
+  ogImage = DEFAULT_OG_IMAGE,
+  noindex = false,
+  jsonLd = [],
+  breadcrumb,
+  ogImageAlt = 'Pawtine: can my pet eat this? Food checks for dogs and cats, plus daily pet care in one app.',
+} = Astro.props;
+const abs = (p: string) => new URL(p, SITE_URL).href;
+// Organization on every page, so search engines and AI assistants can tie every page to Pawtine.
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': abs('/#org'),
+  name: SITE_NAME,
+  url: abs('/'),
+  logo: { '@type': 'ImageObject', url: abs('/images/logo.png'), width: 128, height: 128 },
+  sameAs: [APP_STORE_URL, ...SOCIAL_PROFILES],
+};
+const crumbs = breadcrumb && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumb].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })),
+};
+const allJsonLd = [org, ...(crumbs ? [crumbs] : []), ...jsonLd];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = ogImage ? new URL(ogImage, Astro.site).href : null;
+const year = new Date().getFullYear();
+const navLink = 'color: #3B2A26; text-decoration: none;';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
+    <meta name="theme-color" content="#FFF6EF" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/logo.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Pawtine for AI assistants" />
+
+    <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content="en" />
+    {image && <meta property="og:image" content={image} />}
+    {image && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={ogImageAlt} /><meta name="twitter:image:alt" content={ogImageAlt} /></>}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {image && <meta name="twitter:image" content={image} />}
+
+    {allJsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div style="font-family: Nunito, 'Nunito Fallback', system-ui, sans-serif; color: #3B2A26; background: radial-gradient(900px 600px at 85% 0%, #FFE1D2 0%, rgba(255,225,210,0) 70%), #FFF6EF; overflow: hidden;">
+
+      <header style="max-width: 1200px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+        <a href="/" style="display: flex; align-items: center; min-height: 44px; margin: -2px 0; gap: 10px; text-decoration: none; color: #3B2A26; flex-grow: 1;"><img src="/images/logo.png" alt="" width="40" height="40" style="width: 40px; height: 40px; border-radius: 12px;" /><span style="font-size: 22px; font-weight: 900;">Pawtine</span></a>
+        <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center; font-size: 15px; font-weight: 800;">
+          <a class="hit" href="/#tour" style={navLink}>Tour</a>
+          <a class="hit" href="/#features" style={navLink}>Features</a>
+          <a class="hit" href="/#checker" style={navLink}>Can my pet eat…?</a>
+          <a class="hit" href="/christmas-pet-safety/" style={navLink}>Christmas</a>
+          <a class="hit" href="/blog/" style={navLink}>Blog</a>
+          <a href={APP_STORE_URL} rel="noopener" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; background: #3B2A26; color: #FFF6EF; text-decoration: none;">Get the app</a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <slot />
+      </main>
+
+      <footer style="background: #F4E6DC;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center;">
+          <span style="display: flex; align-items: center; gap: 10px; flex-grow: 1;"><img src="/images/logo.png" alt="" width="32" height="32" style="width: 32px; height: 32px; border-radius: 10px;" /><span style="font-weight: 900; font-size: 18px;">Pawtine</span></span>
+          <nav class="site-footer-nav" aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; font-weight: 800;"><a class="hit" href="/download/">Download</a><a class="hit" href="/can-my-pet-eat/">Can my pet eat…?</a><a class="hit" href="/christmas-pet-safety/">Christmas plate checker</a><a class="hit" href="/blog/">Blog</a><a class="hit" href="/#faq">FAQ</a><a class="hit" href="/about/">About</a><a class="hit" href={LEGAL.support}>Support</a><a class="hit" href={LEGAL.featureIdea}>Suggest a feature</a><a class="hit" href={LEGAL.privacy}>Privacy</a><a class="hit" href={LEGAL.terms}>Terms</a></nav>
+          <div style="flex-basis: 100%;"><AppStoreButton campaign="footer" /></div>
+          <p style="margin: 0; flex-basis: 100%; font-size: 13px; color: #6B4F47;">© {year} Pawtine. Food guidance on this site is general information, not veterinary advice.</p>
+        </div>
+      </footer>
+
+    </div>
+  </body>
+</html>
