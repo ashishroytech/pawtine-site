@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ScannerCta from './ScannerCta.astro';
-import { ateItAdvice, inSentence, foodUrl, formatReviewed, relatedFoods, speciesLabel, verdictSentence, type Food, type Species } from '../lib/foods';
+import { ateItAdvice, foodsByVerdict, inSentence, foodUrl, formatReviewed, relatedFoods, speciesHubUrl, speciesLabel, verdictAnchor, verdictSentence, type Food, type Species } from '../lib/foods';
 import { SITE_URL } from '../consts';
 
 interface Props {
@@ -21,6 +21,14 @@ const lower = inSentence(food.name);
 const question = `Can ${label.plural} eat ${lower}?`;
 const verdictWord = { SAFE: 'Safe', CAREFUL: 'Careful', DANGEROUS: 'Dangerous' }[verdict];
 const related = relatedFoods(food, species);
+const otherLabel = speciesLabel[other];
+const OtherPlural = otherLabel.plural[0].toUpperCase() + otherLabel.plural.slice(1);
+const otherFirst = verdictSentence(food, other);
+const differs = food.verdict[other] !== verdict;
+const sameReason = food.reason.dog === food.reason.cat;
+const hub = speciesHubUrl(species);
+const groupSize = foodsByVerdict(species)[verdict].length;
+const groupLabel = { SAFE: `safe for ${label.plural}`, CAREFUL: `only OK with care for ${label.plural}`, DANGEROUS: `dangerous for ${label.plural}` }[verdict];
 
 const clip = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
 const fullTitle = `Can ${Plural} Eat ${food.name}? ${verdictWord} | Pawtine`;
@@ -30,8 +38,9 @@ const pageUrl = new URL(foodUrl(food, species), SITE_URL).href;
 
 const faq = [
   { q: question, a: `${first} ${reason}` },
-  ...(food.notes ? [{ q: `When is ${lower} OK for ${label.plural}?`, a: food.notes }] : []),
+  ...(food.notes ? [{ q: `Is there anything else to know about ${lower} for ${label.plural}?`, a: food.notes }] : []),
   { q: `What should I do if my ${label.singular} already ate ${lower}?`, a: ateIt },
+  { q: `Can ${otherLabel.plural} eat ${lower}?`, a: `${otherFirst} ${food.reason[other]}` },
 ];
 
 const jsonLd = [
@@ -59,10 +68,10 @@ const jsonLd = [
   ogType="article"
   jsonLd={jsonLd}
   noindex={food.sample}
-  breadcrumb={[{ name: 'Can my pet eat…?', path: '/can-my-pet-eat/' }, { name: question, path: foodUrl(food, species) }]}
+  breadcrumb={[{ name: 'Can my pet eat…?', path: '/can-my-pet-eat/' }, { name: `What can ${label.plural} eat?`, path: hub }, { name: question, path: foodUrl(food, species) }]}
 >
   <article class="page narrow">
-    <p class="crumbs"><a href="/can-my-pet-eat/">Can my pet eat…?</a> › {Plural}</p>
+    <p class="crumbs"><a href="/can-my-pet-eat/">Can my pet eat…?</a> › <a href={hub}>{Plural}</a></p>
     {food.sample && <p class="notice">Sample entry for layout only. Not reviewed. Not published in production.</p>}
     <h1>{question}</h1>
 
@@ -74,10 +83,33 @@ const jsonLd = [
       </div>
       {food.notes && (
         <>
-          <h2 style="margin: 20px 0 6px; font-size: 22px;">Only if</h2>
+          <h2 style="margin: 20px 0 6px; font-size: 22px;">Good to know</h2>
           <p style="margin: 0; color: #5A4540;">{food.notes}</p>
         </>
       )}
+    </div>
+
+    {differs && (
+      <div class="callout species-diff">
+        <p><strong>Different for {otherLabel.plural}:</strong> {otherFirst} {food.reason[other]} <a href={foodUrl(food, other)}>Read the {otherLabel.singular} guide</a></p>
+      </div>
+    )}
+
+    <h2>{food.name} for dogs and cats: quick facts</h2>
+    <div class="table-scroll facts" role="region" tabindex="0" aria-label={`Quick facts: ${food.name} for dogs and cats`}>
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">{Plural}</th><th scope="col">{OtherPlural}</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Verdict</th><td><span class={`verdict verdict-${verdict}`}>{verdict}</span></td><td><span class={`verdict verdict-${food.verdict[other]}`}>{food.verdict[other]}</span></td></tr>
+          {sameReason
+            ? <tr><th scope="row">Why</th><td colspan="2">{reason}</td></tr>
+            : <tr><th scope="row">Why</th><td>{reason}</td><td>{food.reason[other]}</td></tr>}
+          {food.notes && <tr><th scope="row">Good to know</th><td colspan="2">{food.notes}</td></tr>}
+          {food.aliases.length > 0 && <tr><th scope="row">Also called</th><td colspan="2">{food.aliases.join(', ')}</td></tr>}
+          <tr><th scope="row">Sources</th><td colspan="2">{food.sources.length ? food.sources.map((x) => x.name.split(' - ')[0]).filter((v, i, a) => a.indexOf(v) === i).join(', ') : 'Not covered by our sources'}</td></tr>
+          {food.lastReviewed && <tr><th scope="row">Last reviewed</th><td colspan="2"><time datetime={food.lastReviewed}>{formatReviewed(food.lastReviewed)}</time></td></tr>}
+        </tbody>
+      </table>
     </div>
 
     <h2>My {label.singular} already ate {lower}</h2>
@@ -106,11 +138,11 @@ const jsonLd = [
         </ul>
       </>
     )}
+    <p class="hub-link"><a href={`${hub}#${verdictAnchor(verdict)}`}>See all {groupSize} foods {groupLabel}</a> · <a href={hub}>What can {label.plural} eat? The full list</a></p>
     <p class="xmas-link"><a href="/christmas-pet-safety/">Planning Christmas lunch? Check the whole plate with our Christmas plate checker</a></p>
 
     <ScannerCta campaign={`food-${species}`} />
 
-    {food.aliases.length > 0 && <p class="muted" style="margin-top: 24px;">Also known as: {food.aliases.join(', ')}.</p>}
     <p class="disclaimer">General guidance, not veterinary advice. Every pet is different: if in doubt, ask your vet.</p>
   </article>
 </Base>

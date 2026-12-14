@@ -1,0 +1,153 @@
+---
+// /can-dogs-eat/ and /can-cats-eat/: every reviewed food for one species, grouped by verdict.
+// Everything here comes from src/data/foods.json; nothing is written per food by hand.
+import Base from '../layouts/Base.astro';
+import ScannerCta from './ScannerCta.astro';
+import {
+  VERDICT_ORDER,
+  foodUrl,
+  foodsByVerdict,
+  formatReviewed,
+  inSentence,
+  listNames,
+  speciesDifferences,
+  speciesHubUrl,
+  speciesLabel,
+  verdictAnchor,
+  type Food,
+  type Species,
+} from '../lib/foods';
+import { SITE_URL } from '../consts';
+
+interface Props {
+  species: Species;
+}
+const { species } = Astro.props;
+const other: Species = species === 'dog' ? 'cat' : 'dog';
+const { plural, singular } = speciesLabel[species];
+const Plural = plural[0].toUpperCase() + plural.slice(1);
+const groups = foodsByVerdict(species);
+const all = VERDICT_ORDER.flatMap((v) => groups[v]);
+const n = { total: all.length, DANGEROUS: groups.DANGEROUS.length, CAREFUL: groups.CAREFUL.length, SAFE: groups.SAFE.length };
+const lastReviewed = all.map((f) => f.lastReviewed).filter((d): d is string => !!d).sort().at(-1) ?? null;
+const diffs = speciesDifferences();
+const abs = (p: string) => new URL(p, SITE_URL).href;
+const url = speciesHubUrl(species);
+
+// Well-known foods first in the FAQ answers (only those in the data with that verdict), then the rest.
+const WELL_KNOWN = ['Chocolate', 'Grapes', 'Raisins', 'Sultanas', 'Onion', 'Garlic', 'Xylitol', 'Macadamia nuts', 'Avocado', 'Coffee', 'Cooked bones', 'Bread dough', 'Corn cob', 'Beer', 'Wine', 'Chives', 'Tea', 'Bacon', 'Salt', 'Cooked chicken', 'Tuna', 'Salmon', 'Carrot', 'Pumpkin', 'Rice', 'Cucumber', 'Cheese', 'Banana', 'Peanut butter', 'Eggs', 'Apple', 'Milk', 'Ham', 'Watermelon', 'Blueberries'];
+const byFame = (foods: Food[]) => {
+  const rank = (f: Food) => { const i = WELL_KNOWN.indexOf(f.name); return i < 0 ? Infinity : i; };
+  return [...foods].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+};
+const names = (foods: Food[], max?: number) => listNames(byFame(foods).map((f) => inSentence(f.name)), max);
+
+const heading: Record<string, string> = {
+  DANGEROUS: `Foods toxic to ${plural} (dangerous)`,
+  CAREFUL: `Only with care`,
+  SAFE: `Safe for ${plural}`,
+};
+const intro: Record<string, string> = {
+  DANGEROUS: `Keep these away from your ${singular}. If your ${singular} eats one, call your vet or an emergency vet straight away.`,
+  CAREFUL: `Not marked safe: some are fine only in small amounts, prepared a certain way or with parts removed, and some aren’t covered well enough by our sources to call safe. Check the reason for each food.`,
+  SAFE: `Fine in sensible amounts as an occasional extra, prepared plainly (no onion, garlic, salt or sauces).`,
+};
+
+const faq: { q: string; a: string }[] = [
+  {
+    q: `What human foods are toxic to ${plural}?`,
+    a: `Our reviewed list marks ${n.DANGEROUS} foods as dangerous for ${plural}, including ${names(groups.DANGEROUS, 12)}. If your ${singular} eats one, call your vet or an emergency vet straight away.`,
+  },
+  ...(n.SAFE
+    ? [{ q: `What human foods can ${plural} eat?`, a: `${n.SAFE} foods are marked safe for ${plural}: ${names(groups.SAFE)}. Another ${n.CAREFUL} are fine only with care, such as ${names(groups.CAREFUL, 6)}.` }]
+    : []),
+  ...(diffs.length
+    ? [{
+        q: `Are any foods safe for ${plural} but not for ${speciesLabel[other].plural}?`,
+        a: `Yes. These foods have a different verdict for ${plural} and ${speciesLabel[other].plural}: ${diffs.map((f) => `${inSentence(f.name)} (${plural}: ${f.verdict[species].toLowerCase()}, ${speciesLabel[other].plural}: ${f.verdict[other].toLowerCase()})`).join('; ')}.`,
+      }]
+    : []),
+  {
+    q: `Where do these verdicts come from?`,
+    a: `Every verdict comes from Pawtine’s reviewed food list, checked against ASPCA and RSPCA Australia guidance. Each food page lists its sources and the date it was last reviewed. It is general guidance, not veterinary advice.`,
+  },
+];
+
+const title = `What Can ${Plural} Eat? Safe and Toxic Foods List | Pawtine`;
+const description = `${n.total} human foods checked for ${plural}: ${n.DANGEROUS} dangerous, ${n.CAREFUL} only with care, ${n.SAFE} safe. Each with the reason and its ASPCA or RSPCA Australia sources.`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    url: abs(url),
+    name: `What can ${plural} eat?`,
+    description,
+    publisher: { '@id': abs('/#org') },
+    ...(lastReviewed ? { lastReviewed, dateModified: lastReviewed } : {}),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: n.total,
+      itemListElement: all.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: `Can ${plural} eat ${inSentence(f.name)}? ${f.verdict[species]}`, url: abs(foodUrl(f, species)) })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: abs(url),
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  jsonLd={jsonLd}
+  breadcrumb={[{ name: 'Can my pet eat…?', path: '/can-my-pet-eat/' }, { name: `What can ${plural} eat?`, path: url }]}
+>
+  <article class="page narrow hub">
+    <p class="crumbs"><a href="/can-my-pet-eat/">Can my pet eat…?</a> › {Plural}</p>
+    <span class="eyebrow">Food guide for {plural}</span>
+    <h1>What can {plural} <em>eat?</em></h1>
+    <p class="lead">
+      We’ve checked {n.total} human foods for {plural} against ASPCA and RSPCA Australia guidance:{' '}
+      <strong>{n.DANGEROUS} are dangerous</strong>, {n.CAREFUL} are fine only with care, and {n.SAFE} are safe.
+      Tap any food for the reason and sources.
+    </p>
+    <nav class="hub-jump" aria-label="Jump to a group">
+      {VERDICT_ORDER.map((v) => (
+        <a href={`#${verdictAnchor(v)}`}><span class={`verdict verdict-${v}`}>{v}</span> {n[v]} foods</a>
+      ))}
+      <a href={speciesHubUrl(other)}>{speciesLabel[other].plural[0].toUpperCase() + speciesLabel[other].plural.slice(1)} instead →</a>
+    </nav>
+
+    {VERDICT_ORDER.map((v) => groups[v].length > 0 && (
+      <section id={verdictAnchor(v)} class="hub-group" aria-labelledby={`${verdictAnchor(v)}-title`}>
+        <h2 id={`${verdictAnchor(v)}-title`}>{heading[v]} <span class="hub-count">{n[v]}</span></h2>
+        <p>{intro[v]}</p>
+        <ul class="hub-list">
+          {groups[v].map((f) => (
+            <li>
+              <a href={foodUrl(f, species)}>{f.name}</a>
+              <span class="hub-reason">{f.reason[species]}{f.notes && <> <em>Good to know: {f.notes}</em></>}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="hub-faq" aria-labelledby="hub-faq-title">
+      <h2 id="hub-faq-title">Questions</h2>
+      {faq.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))}
+    </section>
+
+    {lastReviewed && <p class="muted reviewed">List last reviewed: <time datetime={lastReviewed}>{formatReviewed(lastReviewed)}</time></p>}
+    <p class="xmas-link"><a href="/christmas-pet-safety/">Planning Christmas lunch? Check the whole plate with our Christmas plate checker</a></p>
+    <ScannerCta campaign={`hub-${species}`} />
+    <p class="disclaimer">General guidance, not veterinary advice. Every pet is different: if in doubt, ask your vet.</p>
+  </article>
+</Base>

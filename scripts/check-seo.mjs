@@ -50,6 +50,7 @@ const required = {
   BlogPosting: ['headline', 'datePublished'],
   Article: ['headline', 'description', 'datePublished', 'dateModified', 'author', 'publisher', 'image'],
   AboutPage: ['name'],
+  CollectionPage: ['name', 'mainEntity'],
   WebPage: ['name'],
   ItemList: ['itemListElement'],
 };
@@ -137,6 +138,9 @@ for (const { rel, html } of pages) {
     if (!/<h2>Sources<\/h2>/.test(html)) bad(rel, 'no Sources section');
     if (!/Last reviewed:/.test(text)) warn.push(`${rel}: no "Last reviewed" (add last_reviewed in foods.json)`);
     if (!html.includes('href="/christmas-pet-safety/"')) bad(rel, 'no link to the Christmas checker');
+    const hubPath = rel.startsWith('/can-dogs-eat/') ? '/can-dogs-eat/' : '/can-cats-eat/';
+    if (!html.includes(`href="${hubPath}"`)) bad(rel, `no link to the species hub ${hubPath}`);
+    if (!/<table>[\s\S]*Verdict/.test(html)) bad(rel, 'no quick-facts table');
     const related = (html.match(/<ul class="related">([\s\S]*?)<\/ul>/)?.[1].match(/<a /g) ?? []).length - 1;
     const foodCount = pages.filter((p) => /^\/can-dogs-eat\/[^/]+\/$/.test(p.rel)).length;
     if (related < Math.min(3, foodCount - 1)) bad(rel, `only ${related} related food links`);
@@ -156,6 +160,13 @@ for (const r of redirects) if (listed.has(new URL(r.rel, SITE).href)) problems.p
 for (const p of ['/support/', '/privacy/', '/terms/']) {
   const r = redirects.find((x) => x.rel === p);
   if (!r?.to.startsWith('https://ashishroytech.github.io/pawtine-legal/')) problems.push(`${p} doesn't redirect to the legal site`);
+}
+// Species hubs link every food page of their species
+for (const sp of ['dogs', 'cats']) {
+  const hub = pages.find((p) => p.rel === `/can-${sp}-eat/`);
+  if (!hub) { problems.push(`missing species hub /can-${sp}-eat/`); continue; }
+  const re = new RegExp(`^/can-${sp}-eat/[^/]+/$`);
+  for (const p of pages) if (re.test(p.rel) && !hub.html.includes(`href="${p.rel}"`)) problems.push(`/can-${sp}-eat/ doesn't link ${p.rel}`);
 }
 // Food pages linked from the index
 const index = pages.find((p) => p.rel === '/can-my-pet-eat/')?.html ?? '';

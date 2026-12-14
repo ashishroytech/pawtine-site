@@ -410,3 +410,40 @@ button { font-family: inherit; cursor: pointer; }
   .site-header .site-cta { order: 1; }
   .site-header .site-nav { order: 2; flex-basis: 100%; column-gap: 22px !important; row-gap: 24px !important; } /* rows 44px apart, so tap areas never overlap */
 }
+
+/* ================================================================== */
+/* Species hubs (/can-dogs-eat/, /can-cats-eat/) and food-page extras  */
+/* ================================================================== */
+.hub .lead { font-size: 19px !important; color: var(--text-soft); }
+.hub-jump { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 8px; font-weight: 800; }
+.hub-jump a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--brown); text-decoration: none; }
+.hub-jump a:hover { color: var(--coral-dark); }
+.hub-group { margin-top: 40px; scroll-margin-top: 16px; }
+.hub-group h2 { display: flex; align-items: center; gap: 12px; }
+.hub-count { font-family: var(--sans); font-size: 15px; font-weight: 900; padding: 4px 12px; border-radius: 999px; background: var(--peach); color: #8a3a26; }
+.hub-list { list-style: none; padding: 0; margin: 0; border-radius: 24px; background: #fff; box-shadow: var(--card-shadow); overflow: hidden; }
+.hub-list li { padding: 14px 22px; border-bottom: 1px solid var(--line); }
+.hub-list li:last-child { border-bottom: 0; }
+.hub-list a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 900; font-size: 17px; color: var(--brown); }
+.hub-list a:hover { color: var(--coral-dark); }
+.hub-reason { display: block; font-size: 15px; color: var(--text-soft); line-height: 1.5; }
+.hub-reason em { font-style: normal; font-weight: 800; color: #5a4540; }
+.hub-faq { margin-top: 48px; }
+.hub-faq h3 { margin: 22px 0 6px; font-size: 20px; }
+.hub-faq p { margin: 0; }
+
+.facts table { min-width: 0; white-space: normal; }
+.facts th, .facts td { white-space: normal; vertical-align: top; }
+.facts tbody th { background: #fffaf6; color: var(--text-soft); font-size: 14px; width: 1%; white-space: nowrap; }
+.species-diff { margin: 18px 0 0; background: var(--careful-bg); color: var(--careful-fg); box-shadow: none; }
+.species-diff a { color: var(--careful-fg); font-weight: 800; }
+.hub-link { margin: 18px 0 0; font-weight: 800; }
+.hub-link a { display: inline-flex; align-items: center; min-height: 44px; color: #b93f2a; }
+.facts table { table-layout: fixed; }
+.facts thead th:first-child, .facts tbody th { width: 30%; }
+.facts .verdict { padding: 5px 9px; font-size: 11px; }
+@media (max-width: 480px) {
+  .facts th, .facts td { padding: 10px 8px; font-size: 15px; }
+  .facts thead th:first-child, .facts tbody th { width: 27%; padding-left: 12px; }
+  .facts tbody th { white-space: normal; font-size: 13px; }
+}

@@ -10,6 +10,8 @@ export const GET: APIRoute = async () => {
     { path: '/download/' },
     { path: '/about/' },
     { path: '/can-my-pet-eat/' },
+    { path: '/can-dogs-eat/' },
+    { path: '/can-cats-eat/' },
     { path: '/christmas-pet-safety/' },
     { path: '/blog/' },
     ...allFoods

@@ -175,3 +175,31 @@ export function ateItAdvice(food: Food, species: Species): string {
   }
   return `If your ${singular} ate a lot, or seems unwell afterwards, call your vet or an emergency vet. Tell them what was eaten, roughly how much, and when.`;
 }
+
+/** The species hub page: every food for that species, grouped by verdict. */
+export function speciesHubUrl(species: Species): string {
+  return speciesLabel[species].path;
+}
+
+export const VERDICT_ORDER: Verdict[] = ['DANGEROUS', 'CAREFUL', 'SAFE'];
+
+/** Section ids on the species hub pages, e.g. /can-dogs-eat/#dangerous. */
+export const verdictAnchor = (v: Verdict) => v.toLowerCase();
+
+/** Reviewed foods for a species, grouped by verdict, alphabetical within each group. */
+export function foodsByVerdict(species: Species): Record<Verdict, Food[]> {
+  const out: Record<Verdict, Food[]> = { DANGEROUS: [], CAREFUL: [], SAFE: [] };
+  for (const f of allFoods.filter((x) => !x.sample).sort((a, b) => a.name.localeCompare(b.name))) out[f.verdict[species]].push(f);
+  return out;
+}
+
+/** Foods whose verdict differs between dogs and cats. */
+export const speciesDifferences = (): Food[] => allFoods.filter((f) => !f.sample && f.verdict.dog !== f.verdict.cat);
+
+/** "grapes, chocolate and onion" (Oxford-comma-free, as in the rest of the site). */
+export function listNames(names: string[], max = names.length): string {
+  const shown = names.slice(0, max);
+  const rest = names.length - shown.length;
+  if (rest > 0) return `${shown.join(', ')} and ${rest} more`;
+  return shown.length > 1 ? `${shown.slice(0, -1).join(', ')} and ${shown.at(-1)}` : (shown[0] ?? '');
+}

@@ -35,7 +35,9 @@ ${FAQ.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
 ## Pages
 
 - [Home](${abs('/')}): what Pawtine does, with an interactive food checker and app tour
-- [Can my pet eat…?](${abs('/can-my-pet-eat/')}): index of food safety guides for dogs and cats
+- [Can my pet eat…?](${abs('/can-my-pet-eat/')}): searchable index of food safety guides for dogs and cats
+- [What can dogs eat?](${abs('/can-dogs-eat/')}): every reviewed food for dogs, grouped into dangerous, careful and safe, with reasons
+- [What can cats eat?](${abs('/can-cats-eat/')}): every reviewed food for cats, grouped into dangerous, careful and safe, with reasons
 - [Christmas plate checker](${abs('/christmas-pet-safety/')}): tap the foods on your Christmas table to see which are safe, need care or are dangerous for a dog or cat
 - [About](${abs('/about/')}): who makes Pawtine and how the food list is checked
 - [Download](${abs('/download/')}): App Store link and QR code

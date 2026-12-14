@@ -1,0 +1,19 @@
+---
+// GitHub Pages serves dist/404.html for any address that doesn't exist.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found | Pawtine" description="This page doesn’t exist. Find food safety guides for dogs and cats, the Christmas plate checker, or the Pawtine blog." noindex>
+  <section class="page narrow not-found">
+    <span class="eyebrow">404</span>
+    <h1>This page has <em>wandered off.</em></h1>
+    <p class="lead">The address may have a typo, or the page has moved. Try one of these:</p>
+    <ul class="related">
+      <li><a href="/can-dogs-eat/">What can dogs eat?</a></li>
+      <li><a href="/can-cats-eat/">What can cats eat?</a></li>
+      <li><a href="/can-my-pet-eat/">Search every food guide</a></li>
+      <li><a href="/christmas-pet-safety/">Christmas plate checker</a></li>
+      <li><a href="/blog/">Pet care blog</a></li>
+      <li><a href="/">Pawtine home</a></li>
+    </ul>
+  </section>
+</Base>
