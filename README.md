@@ -107,10 +107,10 @@ npm run compare -- http://localhost:4330 C:\temp\cmp   # side-by-side PNGs: refe
 In `src/consts.ts`:
 
 ```ts
-export const aiScannerLive = false;
+export const aiScannerLive = true;
 ```
 
-While it's `false`, every AI scanner section shows a "Coming soon" badge and the hero/CTA wording says "Coming soon to Pawtine". Set it to `true` and push: every page switches to the live wording ("Snap any food…"). The barcode scanner and other features don't change.
+The AI scanner shipped in Pawtine 1.1, so this is `true`: every page uses the live wording ("Snap any food…") and App Store buttons. Setting it back to `false` would bring back the "Coming soon" badges and "Coming soon to Pawtine" wording. The barcode scanner and other features don't change.
 
 ## Christmas plate checker
 

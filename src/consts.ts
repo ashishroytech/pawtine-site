@@ -2,7 +2,7 @@
 export const SITE_URL = 'https://getpawtine.com';
 export const SITE_NAME = 'Pawtine';
 export const SITE_DESCRIPTION =
-  'Pawtine keeps your pet’s routines, reminders, meds, vaccinations, expenses and documents in one place, plus a food scanner to check what’s safe to share.';
+  'Pawtine keeps your pet’s routines, reminders, meds, vaccinations, expenses and documents in one place, plus an AI food scanner that checks what’s safe.';
 
 export const APP_STORE_ID = '6821198257';
 export const APP_STORE_URL = `https://apps.apple.com/app/pawtine/id${APP_STORE_ID}`;
@@ -17,7 +17,7 @@ export const DEFAULT_OG_IMAGE: string | null = '/images/og-image.jpg';
  *   true:  live wording everywhere, no badges.
  * The barcode scanner and every other feature are unaffected.
  */
-export const aiScannerLive = false;
+export const aiScannerLive = true;
 
 /**
  * Social profiles for Organization structured data (sameAs). Add full URLs, e.g.

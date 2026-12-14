@@ -229,7 +229,7 @@ export const TOUR_INTERVAL_MS = 4500;
 export const FAQ: [q: string, a: string][] = [
   [
     'What is Pawtine?',
-    `Pawtine is an iPhone app for dog and cat owners. It has ${aiScannerLive ? 'an AI food scanner that tells you' : 'a barcode scanner for packaged food, an AI food scanner coming soon that will tell you'} whether a food is safe for your pet, plus daily routines, reminders for meds and vaccinations, expenses, trends and nearby pet-friendly places, all in one app.`,
+    `Pawtine is an iPhone app for dog and cat owners. It has ${aiScannerLive ? 'an AI food scanner that tells you in seconds' : 'a barcode scanner for packaged food, an AI food scanner coming soon that will tell you'} whether a food is safe for your pet${aiScannerLive ? ', a barcode scanner for packaged food' : ''}, plus daily routines, reminders for meds and vaccinations, expenses, trends and nearby pet-friendly places, all in one app.`,
   ],
   [
     'How does the Pawtine food scanner work?',
