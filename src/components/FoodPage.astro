@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import ScannerCta from './ScannerCta.astro';
+import AppCta from './AppCta.astro';
 import { ateItAdvice, foodsByVerdict, inSentence, foodUrl, formatReviewed, relatedFoods, speciesHubUrl, speciesLabel, verdictAnchor, verdictSentence, type Food, type Species } from '../lib/foods';
 import { SITE_URL } from '../consts';
 
@@ -20,7 +20,7 @@ const ateIt = ateItAdvice(food, species);
 const lower = inSentence(food.name);
 const question = `Can ${label.plural} eat ${lower}?`;
 const verdictWord = { SAFE: 'Safe', CAREFUL: 'Careful', DANGEROUS: 'Dangerous' }[verdict];
-const related = relatedFoods(food, species);
+const related = relatedFoods(food, species, 5);
 const otherLabel = speciesLabel[other];
 const OtherPlural = otherLabel.plural[0].toUpperCase() + otherLabel.plural.slice(1);
 const otherFirst = verdictSentence(food, other);
@@ -89,6 +89,8 @@ const jsonLd = [
       )}
     </div>
 
+    <AppCta />
+
     {differs && (
       <div class="callout species-diff">
         <p><strong>Different for {otherLabel.plural}:</strong> {otherFirst} {food.reason[other]} <a href={foodUrl(food, other)}>Read the {otherLabel.singular} guide</a></p>
@@ -141,7 +143,7 @@ const jsonLd = [
     <p class="hub-link"><a href={`${hub}#${verdictAnchor(verdict)}`}>See all {groupSize} foods {groupLabel}</a> · <a href={hub}>What can {label.plural} eat? The full list</a></p>
     <p class="xmas-link"><a href="/christmas-pet-safety/">Planning Christmas lunch? Check the whole plate with our Christmas plate checker</a></p>
 
-    <ScannerCta campaign={`food-${species}`} />
+    <AppCta />
 
     <p class="disclaimer">General guidance, not veterinary advice. Every pet is different: if in doubt, ask your vet.</p>
   </article>
