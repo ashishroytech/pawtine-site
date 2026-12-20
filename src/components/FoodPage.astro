@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import AppCta from './AppCta.astro';
 import { ateItAdvice, foodsByVerdict, inSentence, foodUrl, formatReviewed, relatedFoods, speciesHubUrl, speciesLabel, verdictAnchor, verdictSentence, type Food, type Species } from '../lib/foods';
 import { SITE_URL } from '../consts';
+// Search-title names and extra aliases per slug. Hand-edited; scripts/import-foods.mjs never writes it.
+import seoOverrides from '../data/seo-overrides.json';
 
 interface Props {
   food: Food;
@@ -19,7 +21,6 @@ const first = verdictSentence(food, species);
 const ateIt = ateItAdvice(food, species);
 const lower = inSentence(food.name);
 const question = `Can ${label.plural} eat ${lower}?`;
-const verdictWord = { SAFE: 'Safe', CAREFUL: 'Careful', DANGEROUS: 'Dangerous' }[verdict];
 const related = relatedFoods(food, species, 5);
 const otherLabel = speciesLabel[other];
 const OtherPlural = otherLabel.plural[0].toUpperCase() + otherLabel.plural.slice(1);
@@ -31,9 +32,21 @@ const groupSize = foodsByVerdict(species)[verdict].length;
 const groupLabel = { SAFE: `safe for ${label.plural}`, CAREFUL: `only OK with care for ${label.plural}`, DANGEROUS: `dangerous for ${label.plural}` }[verdict];
 
 const clip = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
-const fullTitle = `Can ${Plural} Eat ${food.name}? ${verdictWord} | Pawtine`;
-const title = fullTitle.length <= 60 ? fullTitle : clip(`Can ${Plural} Eat ${food.name}? ${verdictWord}`, 60);
-const description = clip(`${first} ${reason}`, 155);
+const seo = (seoOverrides as Record<string, { titleName?: string; extraAliases?: string[] }>)[food.slug] ?? {};
+// Title Case per word ("Fried chicken" -> "Fried Chicken"); the rest of each word is kept, so "Weet-Bix" stays intact.
+const MINOR = new Set(['a', 'an', 'and', 'or', 'of', 'in', 'on', 'with', 'the', 'to', 'for']);
+const titleCase = (s: string) =>
+  s.split(' ').map((w, i) => (i > 0 && MINOR.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
+const plainName = titleCase(food.name);
+const titleName = seo.titleName ?? plainName;
+const answerWord = { SAFE: 'Yes, Safe', CAREFUL: 'Careful', DANGEROUS: 'No, Dangerous' }[verdict];
+const titleFor = (name: string) => `Can ${Plural} Eat ${name}? ${answerWord}`;
+const title = [`${titleFor(titleName)} | Pawtine`, titleFor(titleName), titleFor(plainName)].find((t) => t.length <= 60) ?? clip(titleFor(plainName), 60);
+const baseDescription = `${first} ${reason}`;
+const withAteIt = `${baseDescription} Ate some? See what to do.`;
+const description = withAteIt.length <= 155 ? withAteIt : clip(baseDescription, 155);
+const aliases = [...food.aliases];
+for (const a of seo.extraAliases ?? []) if (!aliases.some((x) => x.toLowerCase() === a.toLowerCase())) aliases.push(a);
 const pageUrl = new URL(foodUrl(food, species), SITE_URL).href;
 
 const faq = [
@@ -107,7 +120,7 @@ const jsonLd = [
             ? <tr><th scope="row">Why</th><td colspan="2">{reason}</td></tr>
             : <tr><th scope="row">Why</th><td>{reason}</td><td>{food.reason[other]}</td></tr>}
           {food.notes && <tr><th scope="row">Good to know</th><td colspan="2">{food.notes}</td></tr>}
-          {food.aliases.length > 0 && <tr><th scope="row">Also called</th><td colspan="2">{food.aliases.join(', ')}</td></tr>}
+          {aliases.length > 0 && <tr><th scope="row">Also called</th><td colspan="2">{aliases.join(', ')}</td></tr>}
           <tr><th scope="row">Sources</th><td colspan="2">{food.sources.length ? food.sources.map((x) => x.name.split(' - ')[0]).filter((v, i, a) => a.indexOf(v) === i).join(', ') : 'Not covered by our sources'}</td></tr>
           {food.lastReviewed && <tr><th scope="row">Last reviewed</th><td colspan="2"><time datetime={food.lastReviewed}>{formatReviewed(food.lastReviewed)}</time></td></tr>}
         </tbody>

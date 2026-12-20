@@ -1,0 +1,8 @@
+{
+  "fried-chicken": { "titleName": "Fried Chicken or KFC" },
+  "breakfast-cereal": { "titleName": "Cereal or Weet-Bix" },
+  "cooked-beef": { "titleName": "Cooked Beef or Steak" },
+  "cream": { "titleName": "Cream or Whipped Cream" },
+  "pet-mince": { "titleName": "Pet Mince or Pet Meat" },
+  "raw-chicken": { "titleName": "Raw Chicken or Raw Chicken Mince", "extraAliases": ["raw chicken mince"] }
+}
